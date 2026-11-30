@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-labelledby="t d">
+  <title id="t">Five-phase review method</title>
+  <desc id="d">Baseline, map, find gaps, remediate, trace. Gap types: missing, weak, outdated, ambiguous.</desc>
+  <defs>
+    <style>
+      .sans{font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif}
+      .mono{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace}
+      .t{font-size:19px;font-weight:800;fill:#F1F5FB}
+      .d{font-size:13px;fill:#9FB0CC}
+      .num{font-size:13px;font-weight:700}
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#3A4E78"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="300" rx="18" fill="#0B1220"/>
+  <g class="sans">
+    <text x="48" y="54" font-size="24" font-weight="800" fill="#F1F5FB">How every document was reviewed</text>
+
+    <g transform="translate(48,84)">
+      <rect width="208" height="140" rx="14" fill="#0F1A30" stroke="#2DD4BF"/>
+      <text x="20" y="32" class="mono num" fill="#2DD4BF">01</text>
+      <text x="20" y="64" class="t">Baseline</text>
+      <text x="20" y="92" class="d">Read the prior version,</text>
+      <text x="20" y="112" class="d">catalogue every control</text>
+    </g>
+    <line x1="260" y1="154" x2="290" y2="154" stroke="#3A4E78" stroke-width="2.5" marker-end="url(#arr)"/>
+    <g transform="translate(296,84)">
+      <rect width="208" height="140" rx="14" fill="#0F1A30" stroke="#38BDF8"/>
+      <text x="20" y="32" class="mono num" fill="#38BDF8">02</text>
+      <text x="20" y="64" class="t">Map</text>
+      <text x="20" y="92" class="d">Clause by clause to ISO,</text>
+      <text x="20" y="112" class="d">CSF 2.0, 800-63B, E8</text>
+    </g>
+    <line x1="508" y1="154" x2="538" y2="154" stroke="#3A4E78" stroke-width="2.5" marker-end="url(#arr)"/>
+    <g transform="translate(544,84)">
+      <rect width="208" height="140" rx="14" fill="#0F1A30" stroke="#F43F5E"/>
+      <text x="20" y="32" class="mono num" fill="#F43F5E">03</text>
+      <text x="20" y="64" class="t">Find gaps</text>
+      <text x="20" y="92" class="d">Missing · Weak</text>
+      <text x="20" y="112" class="d">Outdated · Ambiguous</text>
+    </g>
+    <line x1="756" y1="154" x2="786" y2="154" stroke="#3A4E78" stroke-width="2.5" marker-end="url(#arr)"/>
+    <g transform="translate(792,84)">
+      <rect width="208" height="140" rx="14" fill="#0F1A30" stroke="#F59E0B"/>
+      <text x="20" y="32" class="mono num" fill="#F59E0B">04</text>
+      <text x="20" y="64" class="t">Remediate</text>
+      <text x="20" y="92" class="d">Rewrite in active voice,</text>
+      <text x="20" y="112" class="d">"should" becomes "must"</text>
+    </g>
+    <line x1="1004" y1="154" x2="1034" y2="154" stroke="#3A4E78" stroke-width="2.5" marker-end="url(#arr)"/>
+    <g transform="translate(1040,84)">
+      <rect width="192" height="140" rx="14" fill="#0F1A30" stroke="#818CF8"/>
+      <text x="20" y="32" class="mono num" fill="#818CF8">05</text>
+      <text x="20" y="64" class="t">Trace</text>
+      <text x="20" y="92" class="d">Change log entry →</text>
+      <text x="20" y="112" class="d">gap → framework clause</text>
+    </g>
+    <text x="48" y="266" font-size="13" fill="#6B7C99">Gaps that could not be closed inside the term became the v-next roadmap rather than being dropped.</text>
+  </g>
+</svg>

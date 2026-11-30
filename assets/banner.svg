@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="t d">
+  <title id="t">ISMS Framework Review</title>
+  <desc id="d">ICT302 capstone: auditing and modernising enterprise security policy. 4 documents, 57 tracked changes, 3 framework analyses, 6 frameworks.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070D1A"/>
+      <stop offset="1" stop-color="#0E1A33"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2DD4BF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2DD4BF" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1B2A4A" stroke-width="1"/>
+    </pattern>
+    <clipPath id="shieldClip">
+      <path d="M1040 62 L1146 100 V186 C1146 252 1100 298 1040 322 C980 298 934 252 934 186 V100 Z"/>
+    </clipPath>
+    <style>
+      .sans{font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif}
+      .mono{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace}
+      @keyframes sweep{0%{transform:translateY(-80px)}100%{transform:translateY(280px)}}
+      .sweep{animation:sweep 3.6s ease-in-out infinite alternate}
+      @keyframes blink{0%,60%{opacity:1}61%,100%{opacity:0}}
+      .cursor{animation:blink 1.1s steps(1) infinite}
+      @media (prefers-reduced-motion: reduce){.sweep,.cursor{animation:none}}
+    </style>
+  </defs>
+
+  <rect width="1280" height="380" rx="18" fill="url(#bg)"/>
+  <rect width="1280" height="380" rx="18" fill="url(#grid)" opacity="0.55"/>
+
+  <!-- prompt line -->
+  <text x="64" y="74" class="mono" font-size="15" fill="#2DD4BF">$ audit --framework iso27001,nist-csf-2,sp800-63b --scope my-docs<tspan class="cursor" fill="#E6EDF7">_</tspan></text>
+
+  <!-- title -->
+  <text x="62" y="146" class="sans" font-size="58" font-weight="800" fill="#F1F5FB" letter-spacing="-1">ISMS Framework Review</text>
+  <text x="64" y="186" class="sans" font-size="21" fill="#9FB0CC">Auditing and modernising enterprise security policy, one clause at a time.</text>
+  <text x="64" y="216" class="sans" font-size="15" fill="#6B7C99" letter-spacing="1.5">ICT302 CAPSTONE  ·  MURDOCH UNIVERSITY DUBAI  ·  2025</text>
+
+  <!-- stat chips -->
+  <g class="sans">
+    <g transform="translate(64,256)">
+      <rect width="176" height="78" rx="12" fill="#0F1D38" stroke="#24375E"/>
+      <text x="18" y="40" font-size="32" font-weight="800" fill="#2DD4BF">4</text>
+      <text x="18" y="62" font-size="13" fill="#9FB0CC">documents rewritten</text>
+    </g>
+    <g transform="translate(254,256)">
+      <rect width="176" height="78" rx="12" fill="#0F1D38" stroke="#24375E"/>
+      <text x="18" y="40" font-size="32" font-weight="800" fill="#F59E0B">57</text>
+      <text x="18" y="62" font-size="13" fill="#9FB0CC">tracked changes</text>
+    </g>
+    <g transform="translate(444,256)">
+      <rect width="176" height="78" rx="12" fill="#0F1D38" stroke="#24375E"/>
+      <text x="18" y="40" font-size="32" font-weight="800" fill="#818CF8">3</text>
+      <text x="18" y="62" font-size="13" fill="#9FB0CC">framework analyses</text>
+    </g>
+    <g transform="translate(634,256)">
+      <rect width="176" height="78" rx="12" fill="#0F1D38" stroke="#24375E"/>
+      <text x="18" y="40" font-size="32" font-weight="800" fill="#F472B6">6</text>
+      <text x="18" y="62" font-size="13" fill="#9FB0CC">frameworks mapped</text>
+    </g>
+  </g>
+
+  <!-- shield -->
+  <g>
+    <circle cx="1040" cy="192" r="150" fill="#2DD4BF" opacity="0.05"/>
+    <circle cx="1040" cy="192" r="118" fill="none" stroke="#24375E" stroke-dasharray="4 8"/>
+    <path d="M1040 62 L1146 100 V186 C1146 252 1100 298 1040 322 C980 298 934 252 934 186 V100 Z" fill="#0F1D38" stroke="url(#shield)" stroke-width="4"/>
+    <g clip-path="url(#shieldClip)">
+      <rect class="sweep" x="930" y="0" width="220" height="80" fill="url(#scan)"/>
+    </g>
+    <!-- lock -->
+    <path d="M1012 176 v-20 a28 28 0 0 1 56 0 v20" fill="none" stroke="#E6EDF7" stroke-width="9" stroke-linecap="round"/>
+    <rect x="998" y="174" width="84" height="70" rx="12" fill="url(#shield)"/>
+    <circle cx="1040" cy="203" r="9" fill="#0B1220"/>
+    <rect x="1036" y="206" width="8" height="20" rx="3" fill="#0B1220"/>
+    <!-- check marks around -->
+    <g class="mono" font-size="12" fill="#6B7C99">
+      <text x="868" y="96">A.5.17</text>
+      <text x="1164" y="112">PR.AA</text>
+      <text x="1168" y="270">5.1.1.2</text>
+      <text x="866" y="292">E8:MFA</text>
+    </g>
+  </g>
+</svg>

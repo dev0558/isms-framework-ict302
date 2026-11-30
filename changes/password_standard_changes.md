@@ -1,41 +1,57 @@
-# Password Standard: Change Documentation
+# Password Standard (3051): v2 → v3
 
-**Document:** Password Standard
-**Prior Version:** v2
-**Updated Version:** v3
-**Author:** Bhargav Raj Dutta
-**Date:** November 2025
-**Total Changes:** 18
+| | |
+|---|---|
+| **Prior version** | 3051_2 |
+| **Updated version** | 3051_3 |
+| **Author** | Bhargav Raj Dutta |
+| **Date** | October 2025 |
+| **Tracked changes** | 19 |
 
----
+![Before and after chart](../assets/password-standard-before-after.svg)
 
-## Change Log
+## Change log
 
-| # | Change Description | Section Affected |
-|---|---|---|
-| 1 | Added new definitions (PII, MFA, Passphrase, IAM) to establish consistent terminology | Definitions |
-| 2 | Added entirely new sections: Multi-Factor Authentication, Monitoring and Alerts, Password Screening and Validation, Rate Limiting and Account Lockout | Sections 3 through 6 |
-| 3 | Increased minimum password length for standard user accounts (aligned with NIST SP 800-63B §5.1.1.1) | Standard User Table |
-| 4 | Added passphrase-based authentication as recommended approach for standard users | Standard User Table |
-| 5 | Changed password duration from time-based expiry to event-driven change only on compromise | Standard User Table |
-| 6 | Increased minimum password length for Cloud Identity Provider administrator accounts | Cloud Admin Table |
-| 7 | Added passphrase-based authentication requirement for cloud administrators | Cloud Admin Table |
-| 8 | Replaced time-based MFA duration with no-expiration event-driven model for cloud admin | Cloud Admin Table |
-| 9 | Increased minimum password length for directory service administrator accounts | Directory Admin Table |
-| 10 | Added randomly generated credential requirement for system and service accounts | Service Account Table |
-| 11 | Removed 365-day password rotation for service accounts. Replaced with event-driven change | Service Account Table |
-| 12 | Increased minimum password length for generic and shared accounts | Generic Accounts Table |
-| 13 | Increased minimum password length for application accounts (Finance) | Application Account Table |
-| 14 | Removed 90-day password rotation for application accounts. Replaced with event-driven change | Application Account Table |
-| 15 | Increased minimum password length for application accounts (HR) | Application Account Table |
-| 16 | Added privileged account controls section requiring unique credentials and annual review | Section 2: Privileged Controls |
-| 17 | Added approved password management systems with version and permitted password type requirements | Password Management Table |
-| 18 | Added MFA redundancy requirement: minimum 2 registered methods per user | Section 3.4: MFA |
+Every row was verified against the submitted v3 document. Values in the "Before" column are quoted from v2.
 
-## Key Technical Decisions
+### Password construction tables
 
-**Elimination of time-based rotation:** Every account type in the prior standard had a scheduled rotation period (90 days for application accounts, 365 days for service accounts, "unlimited with MFA" for admin accounts). I removed all of these and replaced them with event-driven triggers. This is the single most impactful change, directly aligned with NIST SP 800-63B Section 5.1.1.2.
+| # | Account type | Before (v2) | After (v3) | Framework link |
+|---|---|---|---|---|
+| 1 | Standard user | Min length 8 | Min length 12 | SP 800-63B 5.1.1.1, ISO A.5.17 |
+| 2 | Standard user | 3 of 4 character classes | All 4 character classes | ISO A.5.17 |
+| 3 | Standard user | MFA "unless exempted" | MFA via Microsoft Authenticator, unless exempted | ASD E8 MFA, ISO A.8.5 |
+| 4 | Past users | Password duration unlimited | 6 months | ISO A.5.18 (access rights) |
+| 5 | Standard user (AD) | 10 bad attempts in 30 min → 30 min lockout | → 1 hour lockout | SP 800-63B 5.2.2 |
+| 6 | Standard user (Azure AD) | More than 8 bad attempts → 35 min | More than 10 bad attempts → 60 min | SP 800-63B 5.2.2 |
+| 7 | Azure AD admin | Lockout only | Lockout plus account flagged to IT | CSF 2.0 DE.CM |
+| 8 | AD admin accounts | 3 of 4 character classes | All 4 character classes | ISO A.5.17 |
+| 9 | AD admin accounts | MFA "unless exempted" | MFA **without any exemption** | SP 800-63B 5.2.1, ASD E8 MFA |
+| 10 | AD admin accounts | 5 bad attempts in 15 min → 30 min | 10 bad attempts in 10 min → 60 min | SP 800-63B 5.2.2 |
+| 11 | AD admin accounts | 365 days | 365 days or 6 months, with a departing-staff rationale | ISO A.5.18 |
+| 12 | System / service accounts | 3 of 4 classes, 30 min lockout, no MFA clause | All 4 classes, 50 min lockout, flagged to IT, "MFA is necessary" | ISO A.8.2, A.8.5 |
+| 13 | Privileged admin passwords | Min 12, 3 of 4 classes, 30 min lockout | **Min 15**, all 4 classes, 40 min lockout | SP 800-63B 5.1.1.1 |
+| 14 | Generic accounts | 30 min lockout | 60 min lockout | SP 800-63B 5.2.2 |
+| 15 | Application: Finance1 | Min length 8 | Min length 12 | SP 800-63B 5.1.1.1 |
+| 16 | Application: HR Core | Min length 8 | Min length 12 | SP 800-63B 5.1.1.1 |
 
-**Length over complexity:** The prior standard relied on complexity composition rules (uppercase, lowercase, number, symbol). I shifted the approach toward length-based entropy, introducing passphrase authentication and raising minimums significantly. This reflects NIST's finding that long passphrases provide better security than short complex passwords.
+### New sections (did not exist in v2)
 
-**Four new sections:** Sections 3 through 6 did not exist in the prior version. I authored these entirely: MFA requirements, monitoring and alerting, breached password screening, and rate limiting with lockout controls.
+| # | Section | What it requires | Framework link |
+|---|---|---|---|
+| 17 | §2 Privileged Account Controls | Unique credentials per system. Shared admin passwords are prohibited unless stored in the password manager. Yearly review of privileged accounts by IT Security. | ISO A.5.18, A.8.2, ASD E8 Restrict admin privileges |
+| 18 | §3 Multi-Factor Authentication | MFA on every login to university systems, using Microsoft Authenticator. MFA tokens must be protected. | ISO A.8.5, CSF 2.0 PR.AA-03, ASD E8 MFA |
+| 19 | §4 Monitoring and Alerts | Lockouts raise automated alerts to IT Security. Failed-login patterns are reviewed weekly. Passwords are never logged and are treated as PII. | ISO A.8.15, A.8.16, CSF 2.0 DE.CM |
+
+## Design notes
+
+**Length went up, lockouts got longer, and admin MFA lost its exemption.** These were the changes that could be made within the existing table format and the term timeline.
+
+**What v3 did not do (yet).** The [NIST SP 800-63B gap analysis](../gap-analysis/nist_800_63b_password_gap_analysis.md) found gaps that v3 only partly closes:
+
+- Scheduled rotation (90 days for application accounts, 365 days for privileged, service and generic accounts) is still there.
+- No breached-password screening section exists.
+- The Azure AD admin row is unchanged at min 8 / max 12.
+- v3 *tightened* composition rules, which NIST SP 800-63B advises against.
+
+All four are the first items on the [v-next roadmap](../roadmap/next_version.md).

@@ -1,153 +1,166 @@
-# Enterprise ISMS Security Framework (ICT302)
+<p align="center">
+  <img src="assets/banner.svg" alt="ISMS Framework Review: 4 documents rewritten, 57 tracked changes, 3 framework analyses, 6 frameworks mapped" width="100%">
+</p>
 
-**Final Year Capstone Project | Murdoch University Dubai | 2025**
-**Degree:** Bachelor of Information Technology (Cybersecurity and Digital Forensics)
+<p align="center">
+  <a href="https://dev0558.github.io/isms-framework-ict302/"><img alt="Live dashboard" src="https://img.shields.io/badge/live-dashboard-2DD4BF?style=for-the-badge"></a>
+  <img alt="ISO 27001:2022" src="https://img.shields.io/badge/ISO%2027001-2022-0F1A30?style=for-the-badge">
+  <img alt="NIST CSF 2.0" src="https://img.shields.io/badge/NIST%20CSF-2.0-0F1A30?style=for-the-badge">
+  <img alt="NIST SP 800-63B" src="https://img.shields.io/badge/NIST-SP%20800--63B-0F1A30?style=for-the-badge">
+  <img alt="ASD Essential Eight" src="https://img.shields.io/badge/ASD-Essential%20Eight-0F1A30?style=for-the-badge">
+</p>
 
-This repository documents my contributions to an enterprise Information Security Management System (ISMS) review and modernization project completed as part of ICT302 at Murdoch University Dubai. The project involved auditing, gap-analyzing, and updating existing governance documents to align with current industry frameworks.
+<p align="center">
+  <b>Final-year capstone (ICT302), Murdoch University Dubai, 2025</b><br>
+  Bachelor of IT, Cybersecurity and Digital Forensics
+</p>
 
-This repository contains my original analytical work including change documentation, gap analysis, compliance mapping methodology, and framework alignment. Full policy documents are not included as they remain institutional property.
+<p align="center">
+  <a href="#the-mission">Mission</a> ·
+  <a href="#my-four-documents">Documents</a> ·
+  <a href="#the-password-overhaul">Password overhaul</a> ·
+  <a href="#ai-governance-from-zero">AI governance</a> ·
+  <a href="#scorecards">Scorecards</a> ·
+  <a href="#whats-next">Roadmap</a> ·
+  <a href="#play-auditor">Play auditor</a>
+</p>
 
 ---
 
-## Project Scope
+## The mission
 
-Our team was assigned a set of existing ISMS governance documents within a simulated enterprise university environment. My responsibility was to review, identify gaps, and produce updated versions of the following documents:
+The brief was a simulated enterprise engagement. A university's ISMS had 21 governance documents, some untouched since 2010. Our team had to audit them, find the gaps, and rewrite them against current frameworks. Think internal GRC team, not pen-test.
 
-| Document | Type | My Version | Changes Tracked |
+**I owned four documents end to end**, plus an original NIST SP 800-63B gap analysis. I also wrote the rows for those documents in the team's NIST CSF 2.0 gap analysis and Australian compliance mapping.
+
+<p align="center"><img src="assets/suite-map.svg" alt="Map of the 21-document ISMS suite across six domains, with my four documents highlighted" width="100%"></p>
+
+> The policy documents themselves remain institutional property and are not in this repo. What's here is my analysis, change documentation and method.
+
+## My four documents
+
+| Document | Version | Changes | Headline |
 |---|---|---|---|
-| Password Policy | Policy | v4 (from v3) | 18 changes |
-| Password Standard | Standard | v3 (from v2) | 18 changes |
-| IT Infrastructure Policy | Policy | v2 (from v1) | 18 changes |
-| IT Conditions of Use | Policy | v9 (from v8) | 16 changes |
-| Gap Analysis: Password Standard | Analysis | v1 (new) | Original work |
+| [Password Standard](changes/password_standard_changes.md) | v2 → v3 | **19** | Longer minimums, longer lockouts, MFA with no admin exemptions, three new sections |
+| [Password Policy](changes/password_policy_changes.md) | v3 → v4 | **14** | "Should" becomes "must", indicator-of-compromise response, procedure moved into the Standard |
+| [IT Conditions of Use](changes/conditions_of_use_changes.md) | v8 → v9 | **14** (+6 in v10 draft) | First-ever AI rules, BYOD, endpoint protection, cloud and exfiltration controls |
+| [IT Infrastructure Policy](changes/infrastructure_policy_changes.md) | v1 → v2 | **10** | Segmentation, vulnerability assessment, BCP/DR, 180-day logs |
+| **Total** | | **57** | Every change verified against the submitted document |
 
-Total: 5 documents, 70 individually tracked and documented changes, 1 original gap analysis.
+<p align="center"><img src="assets/review-pipeline.svg" alt="Five-phase review method: baseline, map, find gaps, remediate, trace" width="100%"></p>
 
-## Frameworks Applied
+## The password overhaul
 
-Every change was mapped to at least one of the following frameworks:
+The Password Standard is a set of eight tables, one per account type. That makes it easy to see what moved:
 
-| Framework | Application |
+<p align="center"><img src="assets/password-standard-before-after.svg" alt="Dumbbell chart of minimum password length and lockout duration per account type, v2 versus v3" width="100%"></p>
+
+- **Length:** standard users 8 → 12, privileged admins 12 → 15, Finance1 and HR Core application accounts 8 → 12.
+- **Lockouts:** 30 minutes → 40–60 minutes, with lockouts on admin and service accounts flagged to IT.
+- **MFA:** required on every login (new §3). AD administrators lost their exemption.
+- **Three new sections:** Privileged Account Controls, Multi-Factor Authentication, and Monitoring & Alerts.
+- **Policy cleanup:** in the Password Policy, compromise or any *indicator of compromise* now forces a change, and IT **must** reset or suspend. Privileged accounts must use the password manager, and admin accounts are reviewed every year.
+
+## AI governance from zero
+
+The Conditions of Use policy (v8) did not mention AI at all. v9 adds two sections:
+
+| Not allowed (§2.13) | Allowed (§IV) |
 |---|---|
-| ISO/IEC 27001:2022 | Annex A control alignment across all documents |
-| NIST Cybersecurity Framework 2.0 | Function-level mapping (Govern, Identify, Protect, Detect, Respond, Recover) |
-| NIST SP 800-63B | Password and authentication control modernization |
-| Australian Privacy Principles (APPs) | Data handling and PII protection |
-| Security of Critical Infrastructure Act 2018 | Resilience and incident reporting obligations |
-| ASD Essential Eight | Authentication maturity alignment |
+| Uploading confidential data or PII to ChatGPT, Gemini, Copilot and similar tools without authorisation | Study, research and operations: feedback, summaries, code checks |
+| AI-generated assignments or exams, unless the unit coordinator permits it | Approved staff tools such as Microsoft Copilot |
+| Unapproved AI software, extensions or APIs | Use must be cited; the user remains accountable for accuracy |
+| Training or hosting models on university infrastructure without authorisation | Confidential data stays out of external tools unless ITS approves |
+| Scraping university material | The university may monitor AI use |
 
-## What I Did
+The same revision added endpoint protection before network access, OneDrive-only storage, 6-month activity logging, and bans on crypto mining and data exfiltration.
 
-### Password Policy and Standard Modernization
+## Scorecards
 
-The most significant technical contribution was rewriting the password policy and standard to align with NIST SP 800-63B. The prior versions used outdated practices that NIST research has shown to weaken security. Key changes I introduced:
+### NIST SP 800-63B: [full analysis](gap-analysis/nist_800_63b_password_gap_analysis.md)
 
-**Removed forced periodic password rotation** across all account types. The prior standard enforced 90-day to 365-day rotation schedules depending on account type. I replaced all scheduled expiry with event-driven resets triggered only by compromise indicators, staff departure, or security incidents. This directly aligns with NIST SP 800-63B Section 5.1.1.2.
+<p align="center"><img src="assets/nist-800-63b-scorecard.svg" alt="NIST SP 800-63B scorecard: 7 gaps in 8 controls, 2 implemented, 3 partial, 2 carried to next version" width="100%"></p>
 
-**Increased minimum password lengths** across all account types. I raised minimums from 8 characters to between 12 and 35 characters depending on account classification, prioritizing length-based entropy over complexity rules.
+### NIST CSF 2.0 and Australian frameworks: [CSF findings](gap-analysis/nist_csf_2_findings.md) · [compliance map](compliance-mapping/mapping_approach.md)
 
-**Introduced passphrase-based authentication** as the recommended approach for standard and privileged accounts, supported by increasing the maximum accepted length to 127 characters.
+<p align="center"><img src="assets/framework-coverage.svg" alt="NIST CSF 2.0: 17 checks, 9 gaps. Australian compliance map: 11 rows, 8 full, 3 partial" width="100%"></p>
 
-**Added breached password screening** as a mandatory control. New sections require all passwords to be checked against known compromised databases (Have I Been Pwned, NIST banned password list, common dictionaries) at creation, change, and periodically.
+## What's next
 
-**Made MFA mandatory** across all account types with no exceptions for privileged accounts. Added requirements for users to register at least two MFA methods for redundancy.
+Not every gap could be closed in one term. Instead of quietly dropping the rest, I turned them into a prioritised [**v-next roadmap**](roadmap/next_version.md) of 18 items. The top five:
 
-**Introduced rate limiting and progressive lockout** with per-account-type thresholds, CAPTCHA challenges, and automated alerting on lockout events.
+1. **Remove scheduled password rotation** (still 90 / 365 days in v3). SP 800-63B says it weakens passwords.
+2. **Add breached-password screening.** This is the control that replaces rotation.
+3. **Fix the Azure AD admin row** (min 8 / max 12). It's the most powerful account with the weakest rule.
+4. **Drop composition rules** in favour of length and passphrases.
+5. **Add encryption and asset inventory to the Infrastructure Policy.** These are CSF PR.DS-02 and ID.AM.
 
-### IT Infrastructure Policy Updates
+## Play auditor
 
-I restructured and expanded the IT Infrastructure Policy to address modern security requirements that were missing from the prior version. Key additions:
+The [**live dashboard**](https://dev0558.github.io/isms-framework-ict302/) lets you:
 
-**Network segmentation** requirements with deny-by-default firewall policy between network segments.
+- search all 57 changes
+- flip between account types
+- tick off roadmap items and watch the maturity meter climb
+- play an eight-question "compliant or not?" quiz
 
-**Encryption requirements** including full disk encryption for all endpoints and TLS 1.2+ for all data in transit.
+Here's a preview. Decide first, then expand to check.
 
-**Continuous vulnerability scanning** with risk-based remediation tracking.
+<details>
+<summary><b>1.</b> "Administrator passwords <i>should</i> be stored in the password manager." Compliant?</summary>
 
-**Log retention and integrity** requirements (6-12 months depending on data classification) with centralized logging and tamper detection.
+**No.** Auditors read "should" as optional. v4 of the policy says **must** (§3.1).
+</details>
 
-**Asset lifecycle management** including security assessment before procurement, unique asset identifiers, and secure decommissioning through cryptographic erasure.
+<details>
+<summary><b>2.</b> "All accounts must change their password every 90 days." Compliant with SP 800-63B?</summary>
 
-**Business continuity and disaster recovery** requirements for critical infrastructure.
+**No.** NIST advises against scheduled expiry: users make small, predictable changes. Change on evidence of compromise instead. This is roadmap item #1.
+</details>
 
-### IT Conditions of Use Updates
+<details>
+<summary><b>3.</b> A lecturer pastes a spreadsheet of student IDs into a public chatbot to tidy it up. Allowed?</summary>
 
-I modernized the acceptable use policy with significant additions:
+**No.** Conditions of Use v9 §2.13.1 forbids putting PII into AI platforms unless authorised (APP 11).
+</details>
 
-**Artificial Intelligence policy sections.** Added both acceptable and unacceptable use of AI, covering data upload restrictions, academic integrity, unauthorized model training, and approved use cases. This was a completely new addition reflecting current technology concerns.
+<details>
+<summary><b>4.</b> "MFA is required on every login, with no exemption for AD administrators." Compliant?</summary>
 
-**Updated malware definitions** to include current threat types (ransomware, spyware, keyloggers).
+**Yes.** Password Standard v3 §3.1 and the AD admin table. Aligns with SP 800-63B 5.2.1 and Essential Eight MFA.
+</details>
 
-**Added cloud storage governance** restricting university data to approved platforms only.
-
-**Added data exfiltration** and cryptocurrency mining prohibitions.
-
-**Mandatory MFA** with two-method registration requirement.
-
-### Language and Enforceability
-
-Across all documents I converted passive voice to active voice, replaced "should" with "must" for mandatory controls, added standardized definitions sections, and established consistent terminology.
-
-## Gap Analysis: NIST SP 800-63B
-
-I conducted a control-by-control gap analysis of the Password Standard against NIST SP 800-63B requirements. This was original analytical work.
-
-| NIST Section | Control | Gap Found | Remediation Applied |
-|---|---|---|---|
-| 5.1.1.1 | Minimum Password Length | Yes | Increased minimums across all account types |
-| 5.1.1.2 | Maximum Length >= 64 | Yes | Defined 127-character maximum acceptance |
-| 5.1.1.2 | Breach Screening | Yes | Added mandatory screening against multiple databases |
-| 5.1.1.2 | No Periodic Expiry | Yes | Removed all scheduled rotation |
-| 5.1.1.2 | Event-Driven Reset | Yes | Added compromise-triggered reset procedures |
-| 5.1.1.2 | Spaces and Full ASCII | No | Already supported |
-| 5.2.1 | MFA for Privileged | Yes | Made MFA mandatory with no exceptions |
-| 5.2.2 | Rate Limiting | Yes | Added progressive lockout and CAPTCHA |
-
-Result: 7 gaps identified out of 8 controls assessed. All 7 remediated in the updated standard (100% closure).
-
-## Change Documentation
-
-Detailed change logs for each document are in the `/changes` directory. Each entry records the change number, what was changed, which section was affected, and the rationale. These change logs represent my direct contributions to each document.
-
-## Compliance Mapping Approach
-
-The `/compliance-mapping` directory contains my methodology for mapping controls across frameworks. This demonstrates the traceability approach used, not the institutional controls themselves.
-
-## Repository Structure
+## Repository map
 
 ```
 isms-framework-ict302/
-|
-|__ README.md
-|
-|__ changes/
-|   |__ password_policy_changes.md
-|   |__ password_standard_changes.md
-|   |__ infrastructure_policy_changes.md
-|   |__ conditions_of_use_changes.md
-|
-|__ gap-analysis/
-|   |__ nist_800_63b_password_gap_analysis.md
-|
-|__ methodology/
-|   |__ framework_overview.md
-|   |__ review_methodology.md
-|
-|__ compliance-mapping/
-    |__ mapping_approach.md
+├── README.md
+├── docs/index.html                          interactive dashboard (GitHub Pages)
+├── assets/                                  SVG graphics used in this README
+├── changes/
+│   ├── password_standard_changes.md         19 changes, v2 → v3
+│   ├── password_policy_changes.md           14 changes, v3 → v4
+│   ├── conditions_of_use_changes.md         14 changes + 6 draft, v8 → v9/v10
+│   └── infrastructure_policy_changes.md     10 changes, v1 → v2
+├── gap-analysis/
+│   ├── nist_800_63b_password_gap_analysis.md
+│   └── nist_csf_2_findings.md
+├── compliance-mapping/
+│   └── mapping_approach.md                  E8 · SOCI · APPs + traceability
+├── methodology/
+│   ├── framework_overview.md
+│   └── review_methodology.md
+└── roadmap/
+    └── next_version.md                      18 open items, prioritised
 ```
 
-## Skills Demonstrated
+## Skills on show
 
-This project required working knowledge of:
-
-Security governance and GRC (Governance, Risk, and Compliance), ISO/IEC 27001:2022 Annex A control structure, NIST Cybersecurity Framework 2.0 function mapping, NIST SP 800-63B authentication guidelines, Australian Privacy Principles and Privacy Act 1988, SOCI Act 2018 critical infrastructure obligations, ASD Essential Eight maturity model, policy writing and document governance, gap analysis and compliance traceability, and risk-based prioritization of security controls.
+GRC and policy writing · ISO/IEC 27001:2022 Annex A · NIST CSF 2.0 · NIST SP 800-63B · ASD Essential Eight · Australian Privacy Principles · SOCI Act 2018 · gap analysis · compliance traceability · policy versus standard versus procedure design · AI acceptable-use governance
 
 ## Author
 
-**Bhargav Raj Dutta**
-Bachelor of Information Technology (Cybersecurity and Digital Forensics)
-Murdoch University Dubai, Class of 2025
+**Bhargav Raj Dutta**, Founder & CEO, Bytebash · Murdoch University Dubai, Class of 2025
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue)](https://linkedin.com/in/bhargavrajdutta)
-[![GitHub](https://img.shields.io/badge/GitHub-dev0558-black)](https://github.com/dev0558)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square)](https://linkedin.com/in/bhargavrajdutta)
+[![GitHub](https://img.shields.io/badge/GitHub-dev0558-181717?style=flat-square)](https://github.com/dev0558)

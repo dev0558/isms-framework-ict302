@@ -1,41 +1,46 @@
 # Gap Analysis: Password Standard vs NIST SP 800-63B
 
-**Framework:** NIST SP 800-63B Digital Identity Guidelines
-**Document Assessed:** Password Standard (prior version v2)
-**Assessment Date:** November 2025
-**Assessor:** Bhargav Raj Dutta
+| | |
+|---|---|
+| **Framework** | NIST SP 800-63B Digital Identity Guidelines (authenticator requirements) |
+| **Document assessed** | Password Standard 3051_2 |
+| **Remediated in** | Password Standard 3051_3 and Password Policy 3050_4 |
+| **Assessor** | Bhargav Raj Dutta |
+| **Date** | November 2025 |
 
----
+![Scorecard](../assets/nist-800-63b-scorecard.svg)
 
-## Methodology
+## Method
 
-The prior version of the Password Standard was evaluated control-by-control against the authentication requirements in NIST SP 800-63B. Each requirement was checked for presence, adequacy, and alignment. Gaps were classified and remediated in the updated version.
+Each SP 800-63B requirement was checked against v2 for three things: is it present, is it adequate, and does it match the guidance. Every gap got a recommendation. The **Status** column then records honestly how much of that recommendation made it into the submitted v3.
 
 ## Results
 
-| NIST Section | Control | Gap? | Gap Description | How I Remediated It |
-|---|---|---|---|---|
-| 5.1.1.1 | Minimum Password Length | Yes | Minimum lengths were well below NIST recommendations. Some account types only required 8 characters | Raised minimums across all account types, prioritizing length-based entropy over complexity |
-| 5.1.1.2 | Maximum Length >= 64 | Yes | Maximum length was not explicitly defined | Defined maximum acceptance length across all account types to support passphrases |
-| 5.1.1.2 | Breach Screening | Yes | No mechanism existed to check passwords against known compromised databases | Added a new section mandating screening against HIBP, NIST banned list, and common dictionaries at creation, change, and periodically |
-| 5.1.1.2 | No Periodic Expiry | Yes | Time-based expiry enforced across multiple account types (90-day and 365-day rotation). This leads to predictable password mutations | Removed all scheduled expiry. Replaced with event-driven resets triggered by compromise, departure, or incident |
-| 5.1.1.2 | Event-Driven Reset | Yes | No documented procedure for what to do when credentials are compromised | Added explicit event-driven reset triggers per account type with defined timelines |
-| 5.1.1.2 | Spaces and Full ASCII | No | Already supported. No gap identified | N/A |
-| 5.2.1 | MFA for Privileged | Yes | Privileged accounts could operate without MFA. No mandatory enforcement existed | Made MFA mandatory for all account types. No exceptions for privileged accounts. Added redundancy requirement (2 registered methods) |
-| 5.2.2 | Rate Limiting and Brute-Force Protection | Yes | No rate limiting or progressive lockout existed. Systems were vulnerable to brute-force attacks | Added new section with progressive lockout thresholds per account type, CAPTCHA challenges, and automated alerting |
+| NIST § | Control | Gap in v2? | What was wrong | Recommendation | Status in v3 |
+|---|---|---|---|---|---|
+| 5.1.1.1 | Minimum length | Yes | 8 characters for standard users, Azure admins and application accounts | Raise minimums, favour length | **Partial.** Standard users 8→12, privileged admins 12→15, Finance1 and HR Core 8→12. Azure AD admin still 8 |
+| 5.1.1.2 | Max length ≥ 64 | Yes | Not stated as a principle; Azure admin capped at 12 | Accept ≥ 64, up to 127 | **Partial.** 127 on 7 of 8 account types; Azure admin still 12 |
+| 5.1.1.2 | Spaces and full ASCII | No | (none) | (none) | No gap |
+| 5.1.1.2 | Breached / blocklist screening | Yes | No check against breached, dictionary or sequential passwords | Mandatory screening at creation and change | **Next version.** Not in v3 |
+| 5.1.1.2 | No periodic expiry | Yes | 90-day and 365-day rotation leads to predictable patterns | Event-driven change only | **Next version.** Rotation still in v3, and a 6-month limit was added for past users |
+| 5.1.1.2 | Change on compromise | Yes | No clear response when compromise is suspected | Immediate change on suspected compromise | **Done.** Policy §2.2.4: any indicator of compromise triggers a change, and IT must reset or suspend |
+| 5.2.1 | MFA for privileged accounts | Yes | Privileged accounts could be exempted from MFA | MFA on all accounts | **Done.** Standard §3.1 requires MFA on every login; AD admins have no exemption |
+| 5.2.2 | Rate limiting | Yes | Short 30-minute lockouts, no alerting | Throttling, progressive lockout, alerting | **Partial.** Lockouts 40–60 min, automated alerts and weekly review (§4); no throttling or CAPTCHA |
 
 ## Summary
 
 | Metric | Value |
 |---|---|
-| Total NIST controls assessed | 8 |
-| Gaps identified | 7 |
-| No gap | 1 |
-| Gaps remediated in updated version | 7 out of 7 |
-| Closure rate | 100% |
+| Controls assessed | 8 |
+| Gaps found | 7 |
+| Implemented in v3 | 2 |
+| Partially implemented | 3 |
+| Carried to the next version | 2 |
 
-## Key Takeaways
+## Takeaways
 
-The most impactful finding was the continued use of time-based password rotation across all account types. This is explicitly discouraged by NIST SP 800-63B and has been shown to produce weaker security outcomes. Removing it and replacing with event-driven resets was the single highest-value change in the project.
+**Rotation is the biggest remaining gap.** NIST is explicit that scheduled expiry makes passwords weaker, because users make small, predictable changes. v3 kept 90-day and 365-day rotation. Removing it is the first item on the [roadmap](../roadmap/next_version.md), together with breached-password screening, which should replace it.
 
-The second most significant gap was the complete absence of breached credential screening. Given the availability of free APIs (Have I Been Pwned) and NIST's own published banned password lists, this was a straightforward gap to close with significant security benefit.
+**One composition decision went the wrong way.** v3 moved several account types from "3 of 4 character classes" to "all 4". SP 800-63B recommends *against* composition rules and prefers length plus screening. The next version should drop them.
+
+**MFA was the clearest win.** Making MFA apply to every login, with no exemption for AD administrators, closes the gap that matters most in practice.

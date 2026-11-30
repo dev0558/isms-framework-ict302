@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="470" viewBox="0 0 1280 470" role="img" aria-labelledby="t d">
+  <title id="t">Framework coverage of my four documents</title>
+  <desc id="d">Left: NIST CSF 2.0, 17 checks across my documents with 9 gaps (Govern 6 checks 4 gaps, Identify 2 and 2, Protect 6 and 3, Detect, Respond and Recover 1 each with no gap). Right: Australian compliance mapping, 11 rows: Essential Eight 4 full 2 partial, SOCI Act 2 full, APPs 2 full 1 partial.</desc>
+  <defs>
+    <style>
+      .sans{font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif}
+      .lbl{font-size:15px;fill:#D5DEEC}
+      .n{font-size:13px;fill:#8B9BB4}
+    </style>
+  </defs>
+  <rect width="1280" height="470" rx="18" fill="#0B1220"/>
+  <g class="sans">
+    <text x="48" y="58" font-size="26" font-weight="800" fill="#F1F5FB">Where my four documents stand against the frameworks</text>
+    <text x="48" y="86" font-size="15" fill="#8B9BB4">Rows I assessed in the team's NIST CSF 2.0 gap analysis and Australian compliance mapping.</text>
+
+    <!-- LEFT panel -->
+    <rect x="48" y="112" width="572" height="320" rx="14" fill="#0F1A30" stroke="#22345A"/>
+    <text x="72" y="148" font-size="14" font-weight="700" letter-spacing="1.2" fill="#9FB0CC">NIST CSF 2.0: 17 CHECKS, 9 GAPS</text>
+    <g font-size="12" transform="translate(410,138)">
+      <rect width="12" height="12" rx="3" fill="#2DD4BF"/><text x="18" y="11" fill="#C7D2E4">aligned</text>
+      <rect x="84" width="12" height="12" rx="3" fill="#F43F5E"/><text x="102" y="11" fill="#C7D2E4">gap</text>
+    </g>
+    <!-- scale: 1 check = 56px, bars start x=200 -->
+    <g>
+      <text x="72" y="190" class="lbl">Govern</text>
+      <rect x="200" y="174" width="112" height="24" rx="5" fill="#2DD4BF"/>
+      <rect x="314" y="174" width="222" height="24" rx="5" fill="#F43F5E"/>
+      <text x="548" y="191" class="n">4 of 6</text>
+
+      <text x="72" y="232" class="lbl">Identify</text>
+      <rect x="200" y="216" width="110" height="24" rx="5" fill="#F43F5E"/>
+      <text x="322" y="233" class="n">2 of 2</text>
+
+      <text x="72" y="274" class="lbl">Protect</text>
+      <rect x="200" y="258" width="166" height="24" rx="5" fill="#2DD4BF"/>
+      <rect x="368" y="258" width="166" height="24" rx="5" fill="#F43F5E"/>
+      <text x="548" y="275" class="n">3 of 6</text>
+
+      <text x="72" y="316" class="lbl">Detect</text>
+      <rect x="200" y="300" width="54" height="24" rx="5" fill="#2DD4BF"/>
+      <text x="266" y="317" class="n">0 of 1</text>
+
+      <text x="72" y="358" class="lbl">Respond</text>
+      <rect x="200" y="342" width="54" height="24" rx="5" fill="#2DD4BF"/>
+      <text x="266" y="359" class="n">0 of 1</text>
+
+      <text x="72" y="400" class="lbl">Recover</text>
+      <rect x="200" y="384" width="54" height="24" rx="5" fill="#2DD4BF"/>
+      <text x="266" y="401" class="n">0 of 1</text>
+    </g>
+
+    <!-- RIGHT panel -->
+    <rect x="660" y="112" width="572" height="320" rx="14" fill="#0F1A30" stroke="#22345A"/>
+    <text x="684" y="148" font-size="14" font-weight="700" letter-spacing="1.2" fill="#9FB0CC">AU COMPLIANCE MAP: 11 ROWS</text>
+    <g font-size="12" transform="translate(1048,138)">
+      <rect width="12" height="12" rx="3" fill="#34D399"/><text x="18" y="11" fill="#C7D2E4">full</text>
+      <rect x="62" width="12" height="12" rx="3" fill="#F59E0B"/><text x="80" y="11" fill="#C7D2E4">partial</text>
+    </g>
+    <!-- scale: 1 row = 60px, bars start x=850 -->
+    <g>
+      <text x="684" y="196" class="lbl">Essential Eight</text>
+      <rect x="850" y="178" width="238" height="28" rx="6" fill="#34D399"/>
+      <rect x="1090" y="178" width="118" height="28" rx="6" fill="#F59E0B"/>
+      <text x="684" y="226" class="n">MFA, admin privileges, patching, app control, macros</text>
+
+      <text x="684" y="282" class="lbl">SOCI Act 2018</text>
+      <rect x="850" y="264" width="118" height="28" rx="6" fill="#34D399"/>
+      <text x="984" y="283" class="n">2 full</text>
+      <text x="684" y="312" class="n">Incident reporting, access control</text>
+
+      <text x="684" y="368" class="lbl">Privacy (APPs)</text>
+      <rect x="850" y="350" width="118" height="28" rx="6" fill="#34D399"/>
+      <rect x="970" y="350" width="58" height="28" rx="6" fill="#F59E0B"/>
+      <text x="1042" y="369" class="n">2 full, 1 partial</text>
+      <text x="684" y="398" class="n">APP 4, APP 7, APP 10</text>
+    </g>
+  </g>
+</svg>

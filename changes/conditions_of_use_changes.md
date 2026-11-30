@@ -1,35 +1,62 @@
-# IT Conditions of Use: Change Documentation
+# IT Conditions of Use Policy (2870): v8 → v9
 
-**Document:** IT Conditions of Use
-**Prior Version:** v8
-**Updated Version:** v9
-**Author:** Bhargav Raj Dutta
-**Date:** October 2025
-**Total Changes:** 16
+| | |
+|---|---|
+| **Prior version** | 2870_8 |
+| **Updated version** | 2870_9 (final, November 2025), plus a 2870_10 follow-up draft |
+| **Author** | Bhargav Raj Dutta |
+| **Tracked changes** | 14 in v9, plus 6 in the v10 draft |
 
----
+The biggest addition was **AI governance**. The prior version did not mention artificial intelligence at all. v9 adds two full sections: what you must not do with AI, and what you are allowed to do.
 
-## Change Log
+## Change log: v8 → v9
 
-| # | Change Description | Section Affected |
+| # | Section | Change | Framework link |
+|---|---|---|---|
+| 1 | Definitions | New section defining PII, MFA and BYOD | ISO A.5.1 |
+| 2 | Objectives | Removed the objective that repeated the purpose statement | Clarity |
+| 3 | §1.9 | Device responsibility extended to smart watches; confidentiality added alongside integrity and security | ISO A.8.1 |
+| 4 | §1.10 | Replaced the "specialist personnel only" network clause with a BYOD clause: laptops, phones and tablets allowed for study or work, subject to the ICT Security Standard | ISO A.6.7, A.8.1 |
+| 5 | §1.14 | **New:** endpoint protection (e.g. antivirus) required before any device or BYOD connects | ISO A.8.7, ASD E8 |
+| 6 | §1.15 | **New:** OneDrive is the approved cloud store; no third-party cloud storage | ISO A.5.23 |
+| 7 | §1.16 | **New:** online activity on university systems is logged and kept for up to 6 months | ISO A.8.15 |
+| 8 | §2.1 | Illegal activity now explicitly leads to disciplinary and legal action | ISO A.6.4 |
+| 9 | §2.3 | Malicious-software examples updated, including password-cracking tools such as John the Ripper | ISO A.8.7 |
+| 10 | §2.5 | Copyright clause extended to intellectual-property rights | ISO A.5.32 |
+| 11 | §2.11 | **New:** cryptocurrency mining prohibited | ISO A.5.10 |
+| 12 | §2.12 | **New:** unauthorised data exfiltration prohibited | ISO A.8.12, APP 11 |
+| 13 | §2.13 | **New:** Unacceptable use of AI (7 clauses) | ISO A.5.10, APP 6, APP 11 |
+| 14 | §IV | **New:** Acceptable use of AI (permitted use, transparency, data protection) | ISO A.5.10 |
+
+### What the AI sections say
+
+**Unacceptable (§2.13):**
+- No uploading confidential data or PII to ChatGPT, Gemini, Copilot or similar tools unless authorised.
+- No AI-generated assignments, quizzes or exams unless the unit coordinator allows it.
+- No harmful AI content.
+- No unapproved AI software, extensions or APIs.
+- No training or hosting models on university infrastructure for unauthorised use.
+- No scraping of university material.
+- Breaches can lead to legal action.
+
+**Acceptable (§IV):**
+- AI is allowed for genuine study, operations and research: feedback, summarising, code checking.
+- Staff may use approved tools such as Microsoft Copilot.
+- AI use must be cited, and users remain responsible for accuracy.
+- Confidential data stays out of external AI tools unless ITS approves.
+- The university may monitor AI activity on its systems.
+
+## v10 follow-up draft (+6)
+
+| # | Section | Change |
 |---|---|---|
-| 1 | Updated that password sharing is strictly prohibited, clarified scope to include IT staff and supervisors | Section 1.6: Password Requirements |
-| 2 | Updated BYOD rules, added compliance with minimum security requirements from the ICT Security Standard | Section 1.10: Personal Devices (BYOD) |
-| 3 | Added that IT incidents must be immediately reported to the IT Service Desk | Section 1.12: Incident Reporting |
-| 4 | Added cloud storage requirements prohibiting personal cloud for institutional data | Section 1.15: Cloud Storage |
-| 5 | Added that network logs can be retained up to 6 months | Section 1.16: Logging and Monitoring |
-| 6 | Updated malicious software section with current threat types (ransomware, spyware, keyloggers) | Section 2.3: Malicious Software |
-| 7 | Updated grammar and converted entire policy to active voice for enforceability | All Sections |
-| 8 | Added definitions section with PII, MFA, and BYOD terminology | Definitions |
-| 9 | Added entirely new Section IV for Acceptable Use of Artificial Intelligence | Section IV: Acceptable AI Use |
-| 10 | Added Unacceptable Use of AI section covering data upload, assignment generation, model training, scraping | Section 2.12: AI Unacceptable Use |
-| 11 | Updated cryptocurrency mining prohibition to explicitly cover all university systems | Section 2.10 |
-| 12 | Added unauthorized data exfiltration clause | Section 2.11 |
-| 13 | Added user device responsibility and accountability clause | Section 1.9 |
-| 14 | Added encryption and screen lock enforcement for BYOD | Section 1.10 |
-| 15 | Added mandatory MFA with two-method registration requirement for all systems | Section 1.17 |
-| 16 | Added endpoint protection requirement before network connection | Section 1.14 |
+| 15 | §1.10 | BYOD baseline: supported and patched OS, endpoint protection, device encryption, screen lock of 5 minutes or less, no confidential data without approval |
+| 16 | §1.11 | MFA mandatory for all systems and remote access, with **at least two registered methods** |
+| 17 | §1.12 | Approved cloud repositories named, with personal Google Drive, Dropbox and iCloud explicitly excluded |
+| 18 | §1.13 | Logs kept for a **minimum** of 6 months; password values never logged |
+| 19 | §1.14 | Named incident-reporting contacts (Service Desk and IT Security) |
+| 20 | §2.3 | New social-engineering clause: phishing and vishing awareness, never share MFA codes |
 
-## Rationale
+## Still open
 
-The prior version did not address AI use at all, which is a significant gap given the rapid adoption of LLM tools in academic and workplace settings. The AI sections (both acceptable and unacceptable use) were authored entirely by me. Other changes addressed outdated malware terminology, missing cloud governance, and the absence of MFA and endpoint protection mandates.
+The NIST CSF 2.0 analysis flagged two gaps: no review cycle (GV.PO-02) and stakeholder accountability that isn't defined (GV.SC-02). The compliance mapping rated Essential Eight *application control* and *macro settings* as partial. See the [roadmap](../roadmap/next_version.md).

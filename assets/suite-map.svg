@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t d">
+  <title id="t">ISMS document suite map</title>
+  <desc id="d">The team reviewed 21 ISMS documents across six domains. The four highlighted documents (Password Policy, Password Standard, IT Conditions of Use Policy, IT Infrastructure Policy) are my scope.</desc>
+  <defs>
+    <style>
+      .sans{font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif}
+      .h{font-size:15px;font-weight:700;letter-spacing:1.2px}
+      .doc{font-size:14px;fill:#C7D2E4}
+      .mine{font-size:14px;font-weight:700;fill:#04221E}
+    </style>
+  </defs>
+  <rect width="1280" height="640" rx="18" fill="#0B1220"/>
+  <text x="48" y="58" class="sans" font-size="26" font-weight="800" fill="#F1F5FB">The ISMS suite: 21 documents, 6 domains</text>
+  <text x="48" y="86" class="sans" font-size="15" fill="#8B9BB4">Team review, ICT302. Highlighted documents are the ones I owned end to end.</text>
+  <!-- legend -->
+  <g class="sans" font-size="13">
+    <rect x="904" y="44" width="16" height="16" rx="4" fill="#2DD4BF"/>
+    <text x="928" y="57" fill="#C7D2E4">My documents (4)</text>
+    <rect x="1066" y="44" width="16" height="16" rx="4" fill="#16223B" stroke="#2A3B60"/>
+    <text x="1090" y="57" fill="#C7D2E4">Team documents (17)</text>
+  </g>
+
+  <!-- Column helper: each panel 384 wide -->
+  <!-- Row 1 -->
+  <g class="sans" transform="translate(48,116)">
+    <rect width="380" height="230" rx="14" fill="#0F1A30" stroke="#22345A"/>
+    <rect width="380" height="6" rx="3" fill="#2DD4BF"/>
+    <text x="20" y="38" class="h" fill="#2DD4BF">IDENTITY &amp; ACCESS</text>
+    <rect x="20" y="56" width="340" height="38" rx="9" fill="#2DD4BF"/>
+    <text x="36" y="80" class="mine">Password Policy  (3050)</text>
+    <rect x="20" y="104" width="340" height="38" rx="9" fill="#2DD4BF"/>
+    <text x="36" y="128" class="mine">Password Standard  (3051)</text>
+  </g>
+
+  <g class="sans" transform="translate(450,116)">
+    <rect width="380" height="230" rx="14" fill="#0F1A30" stroke="#22345A"/>
+    <rect width="380" height="6" rx="3" fill="#818CF8"/>
+    <text x="20" y="38" class="h" fill="#A5B4FC">GOVERNANCE &amp; ACCEPTABLE USE</text>
+    <rect x="20" y="56" width="340" height="38" rx="9" fill="#2DD4BF"/>
+    <text x="36" y="80" class="mine">IT Conditions of Use Policy  (2870)</text>
+    <rect x="20" y="104" width="340" height="30" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="124" class="doc">ICT Security Policy  (3048)</text>
+    <rect x="20" y="142" width="340" height="30" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="162" class="doc">ICT Security Standard  (2864)</text>
+    <rect x="20" y="180" width="340" height="30" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="200" class="doc">Privacy Policy</text>
+  </g>
+
+  <g class="sans" transform="translate(852,116)">
+    <rect width="380" height="230" rx="14" fill="#0F1A30" stroke="#22345A"/>
+    <rect width="380" height="6" rx="3" fill="#F59E0B"/>
+    <text x="20" y="38" class="h" fill="#FBBF24">INFRASTRUCTURE &amp; ENDPOINTS</text>
+    <rect x="20" y="56" width="340" height="38" rx="9" fill="#2DD4BF"/>
+    <text x="36" y="80" class="mine">IT Infrastructure Policy  (2861)</text>
+    <rect x="20" y="104" width="340" height="30" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="124" class="doc">Managed Operating Env. Standard  (2857)</text>
+    <rect x="20" y="142" width="340" height="30" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="162" class="doc">EUC Device Provisioning Policy  (2878)</text>
+    <rect x="20" y="180" width="340" height="30" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="200" class="doc">EUC Device Support Guidelines  (2862)</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g class="sans" transform="translate(48,368)">
+    <rect width="380" height="230" rx="14" fill="#0F1A30" stroke="#22345A"/>
+    <rect width="380" height="6" rx="3" fill="#38BDF8"/>
+    <text x="20" y="38" class="h" fill="#7DD3FC">INFORMATION LIFECYCLE</text>
+    <rect x="20" y="56" width="340" height="30" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="76" class="doc">Information Classification Policy  (3237)</text>
+    <rect x="20" y="94" width="340" height="30" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="114" class="doc">Information Classification Procedure  (3313)</text>
+    <rect x="20" y="132" width="340" height="30" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="152" class="doc">Information Management Policy  (3238)</text>
+    <rect x="20" y="170" width="340" height="30" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="190" class="doc">Information Management Procedure  (3240)</text>
+  </g>
+
+  <g class="sans" transform="translate(450,368)">
+    <rect width="380" height="230" rx="14" fill="#0F1A30" stroke="#22345A"/>
+    <rect width="380" height="6" rx="3" fill="#F472B6"/>
+    <text x="20" y="38" class="h" fill="#F9A8D4">COMMUNICATIONS</text>
+    <rect x="20" y="56" width="340" height="30" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="76" class="doc">Email &amp; Electronic Messaging Policy  (2757)</text>
+    <rect x="20" y="94" width="340" height="30" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="114" class="doc">Email &amp; Messaging Guidelines  (2881)</text>
+    <text x="20" y="160" font-size="13" fill="#6B7C99">Cross-suite analysis</text>
+    <rect x="20" y="170" width="164" height="30" rx="8" fill="none" stroke="#2A3B60" stroke-dasharray="4 4"/>
+    <text x="34" y="190" font-size="13" fill="#9FB0CC">NIST CSF 2.0 gap</text>
+    <rect x="196" y="170" width="164" height="30" rx="8" fill="none" stroke="#2A3B60" stroke-dasharray="4 4"/>
+    <text x="210" y="190" font-size="13" fill="#9FB0CC">AU compliance map</text>
+  </g>
+
+  <g class="sans" transform="translate(852,368)">
+    <rect width="380" height="230" rx="14" fill="#0F1A30" stroke="#22345A"/>
+    <rect width="380" height="6" rx="3" fill="#F43F5E"/>
+    <text x="20" y="38" class="h" fill="#FDA4AF">OPERATIONS &amp; RESPONSE</text>
+    <rect x="20" y="52" width="340" height="28" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="71" class="doc">Incident Management Policy</text>
+    <rect x="20" y="86" width="340" height="28" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="105" class="doc">Incident Management Procedures</text>
+    <rect x="20" y="120" width="340" height="28" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="139" class="doc">Vulnerability Management Procedure  (2869)</text>
+    <rect x="20" y="154" width="340" height="28" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="173" class="doc">Security Change Management Guidelines</text>
+    <rect x="20" y="188" width="340" height="28" rx="8" fill="#16223B" stroke="#2A3B60"/>
+    <text x="36" y="207" class="doc">IT Service Delivery &amp; Mgmt Policy</text>
+  </g>
+</svg>

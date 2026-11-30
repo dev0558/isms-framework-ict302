@@ -1,69 +1,43 @@
-# Compliance Mapping Approach
+# Compliance Mapping
 
-**Author:** Bhargav Raj Dutta
-**Project:** ICT302 ISMS Framework Review
+## Approach
 
----
+1. **Extract controls.** Pull out every discrete "must" statement that can be tested on its own.
+2. **Match clauses.** Map each control to the most specific clause in each framework. Record every match when one control satisfies several frameworks.
+3. **Rate alignment.** Mark each row **Full** or **Partial**, with the justification and the action required.
+4. **Record gaps.** Write down the gap whenever a framework requirement isn't covered. If the requirement belongs to another document in the suite, record it as out of scope rather than as a failure.
 
-## Overview
+## Australian frameworks: rows for my documents
 
-This document describes the methodology used to map ISMS policy controls across five regulatory frameworks simultaneously. The mapping demonstrates how a single set of governance documents can satisfy multiple compliance obligations through traceability matrices.
+These come from the team's compliance mapping, which covers the Essential Eight, the SOCI Act 2018 and the Australian Privacy Principles across the whole suite.
 
-## Frameworks Mapped
+| Framework | Requirement | Document | Alignment | Note / action |
+|---|---|---|---|---|
+| ASD Essential Eight | Multi-factor authentication | Password Standard, Password Policy | Full | MFA on every login. Suggested: require two registered MFA methods (added in the CoU v10 draft) |
+| ASD Essential Eight | Restrict administrative privileges | Password Standard | Full | Annual privileged-account review, MFA, per-type admin requirements |
+| ASD Essential Eight | Patch operating systems | IT Conditions of Use | Full | §1.9 requires patched OS and software |
+| ASD Essential Eight | Application control | Password Policy | Full | Default passwords must be changed on install |
+| ASD Essential Eight | Application control | IT Conditions of Use | Partial | §2.3 and §2.4 restrict malware and unauthorised hardware, but there is no allow-listing |
+| ASD Essential Eight | Microsoft Office macro settings | IT Conditions of Use | Partial | Keep-software-current clause, but no macro controls |
+| SOCI Act 2018 | Incident response and reporting | IT Conditions of Use, Password Policy | Full | Reporting is required. Suggested: add a reporting timeframe (e.g. 24 hours) |
+| SOCI Act 2018 | Access control | Password Policy | Full | MFA, strength and lockout rules per account type |
+| APP 4 | Unsolicited personal information | IT Infrastructure | Partial | Secure disposal covered; unsolicited PII not addressed |
+| APP 7 | Direct marketing | IT Conditions of Use | Full | Commercial use of university systems is prohibited |
+| APP 10 | Quality of personal information | IT Conditions of Use | Full | PII protection clause |
 
-| Framework | Scope | Key Areas Addressed |
+**11 rows: 8 Full, 3 Partial.**
+
+## One control, six frameworks
+
+To show traceability, here is how one statement from the Password Standard (§3.1, "MFA must be enabled for all logins") maps across frameworks:
+
+| Framework | Clause | How it maps |
 |---|---|---|
-| ISO/IEC 27001:2022 | Annex A controls (93 total across 4 domains) | Authentication, access control, cryptography, network security, physical security, acceptable use, incident response, business continuity |
-| NIST CSF 2.0 | 6 functions, multiple categories and subcategories | Protect (access control, data security, awareness), Detect (monitoring, scanning), Respond (planning, communication), Recover (planning) |
-| NIST SP 800-63B | Sections 4 through 5 (authentication lifecycle) | Password length, passphrase support, breach screening, no rotation, MFA, rate limiting, credential storage, logging |
-| Australian Privacy Principles | All 13 APPs | APP 1 (transparency), APP 6 (use/disclosure), APP 8 (cross-border), APP 11 (security), APP 12 (access), APP 13 (correction) |
-| SOCI Act 2018 | Risk management, incident reporting, resilience | Cyber security, physical security, personnel, supply chain, business continuity |
+| ISO/IEC 27001:2022 | A.8.5 Secure authentication | MFA is a secure authentication mechanism |
+| NIST CSF 2.0 | PR.AA-03 | Users, services and hardware are authenticated |
+| NIST SP 800-63B | 5.2.1 / AAL2 | Multi-factor authenticators for privileged access |
+| ASD Essential Eight | Multi-factor authentication | Directly aligned |
+| SOCI Act 2018 | Cyber-security obligations | Access control for critical systems |
+| APP 11 | Security of personal information | Protects PII from unauthorised access |
 
-## Mapping Process
-
-### Step 1: Control Extraction
-For each updated document, I extracted every discrete control statement (a "must" requirement that can be independently tested).
-
-### Step 2: Framework Clause Identification
-Each control was matched to the most specific applicable clause in each framework. Where a control satisfied multiple frameworks, all mappings were recorded.
-
-### Step 3: Coverage Assessment
-For each framework, I calculated:
-
-**Controls mapped:** How many framework clauses are addressed by the documents I worked on.
-
-**Coverage percentage:** Mapped controls divided by total framework controls.
-
-**Implementation status:** Whether the control is fully implemented, partially addressed, or not addressed.
-
-### Step 4: Gap Documentation
-Where framework requirements were not covered by any document in my scope, I documented the gap. Some gaps were outside my assigned documents (e.g., HR-specific controls) and were noted as out of scope rather than remediation failures.
-
-## Coverage Results
-
-| Framework | Controls/Clauses in Scope | Addressed by My Documents | Coverage |
-|---|---|---|---|
-| ISO 27001:2022 Annex A | 93 | 33 | 35% (limited by 5-document scope) |
-| NIST CSF 2.0 | Full framework | 25 subcategories | Across all 6 functions |
-| NIST SP 800-63B | 17 requirements | 16 | 94% |
-| Australian Privacy Principles | 13 | 13 (10 full, 3 partial) | 100% addressed |
-| SOCI Act 2018 | 13 obligations | 12 full, 1 partial | 92% |
-
-Note: ISO 27001 coverage of 35% reflects the fact that I worked on 5 documents out of a larger 22-document ISMS suite. The full suite provides broader coverage. My documents specifically address the technological and organizational control domains most heavily.
-
-## Example Traceability
-
-To illustrate the mapping approach, here is how a single control traces across frameworks:
-
-**Control: "MFA is mandatory for all systems"**
-
-| Framework | Clause | How It Maps |
-|---|---|---|
-| ISO 27001:2022 | A.8.5 Secure Authentication | MFA is a secure authentication mechanism |
-| NIST CSF 2.0 | PR.AC-7 Authentication | Users and devices are authenticated |
-| NIST SP 800-63B | Section 5.2.1 | MFA required for privileged accounts |
-| APPs | APP 11 Security of Personal Information | MFA protects PII from unauthorized access |
-| SOCI Act | Cyber Security Obligation | MFA is a cyber security control for critical systems |
-| ASD Essential Eight | Multi-Factor Authentication | Directly aligned control |
-
-This demonstrates how one policy statement can simultaneously satisfy six framework requirements, which is the core value of a multi-framework compliance mapping approach.
+A single well-written control satisfies six obligations at once. That is the core argument for mapping across frameworks instead of writing one policy per regulator.

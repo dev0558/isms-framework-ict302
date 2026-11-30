@@ -1,37 +1,34 @@
-# Password Policy: Change Documentation
+# Password Policy (3050): v3 → v4
 
-**Document:** Password Policy
-**Prior Version:** v3
-**Updated Version:** v4
-**Author:** Bhargav Raj Dutta
-**Date:** November 2025
-**Total Changes:** 18
+| | |
+|---|---|
+| **Prior version** | 3050_3 |
+| **Updated version** | 3050_4 (submitted as "3050_3 Updated") |
+| **Author** | Bhargav Raj Dutta |
+| **Date** | October 2025 |
+| **Tracked changes** | 14 |
 
----
+The policy states the principles. The [Password Standard](password_standard_changes.md) holds the numbers. A large part of this revision moved procedural detail out of the policy so the two documents stop overlapping. That direction came from a line-by-line review of all 29 clauses, each mapped to NIST CSF 2.0, ISO 27001 and the ASD Essential Eight.
 
-## Change Log
+## Change log
 
-| # | Change Description | Section Affected |
-|---|---|---|
-| 1 | Converted content from passive voice to active voice. Replaced ambiguous language with enforceable directives | All sections |
-| 2 | Replaced "should" with "must" throughout to establish mandatory compliance language | Section 2: General |
-| 3 | Clarified process for handling temporary passwords, requiring immediate change on first login | Section 1.3: User Responsibility |
-| 4 | Added requirement to report phishing attempts directly to IT Security | Section 1.5: User Responsibility |
-| 5 | Added that all privileged accounts must use an approved password manager | Section 5: Password Management |
-| 6 | Removed redundant clause and consolidated into new mandatory password manager clause | Section 5: Password Management |
-| 7 | Removed duplicated external links and outdated references | Entire Document |
-| 8 | Fixed inconsistent terminology by using unified term "users" throughout | All Sections |
-| 9 | Added clause for annual review of all administrative accounts | Section 3.3.3: Administrator Passwords |
-| 10 | Expanded MFA requirements for shared and generic accounts | Section 2.3 |
-| 11 | Added alignment with NIST SP 800-63B, NIST CSF 2.0, and ASD Essential Eight | Purpose and Scope |
-| 12 | Added that passwords will not be changed periodically but only on compromise events | Sections 2 and 3 |
-| 13 | Added new clause for password screening against breached password databases | Section 2: General |
-| 14 | Added details about passphrase model focusing on length over complexity | Section 2: General |
-| 15 | Added mandatory MFA for administrative accounts | Section 3: Administrator Passwords |
-| 16 | Added that systems must detect compromised credentials and enforce resets | Section 5: Password Management |
-| 17 | Added non-compliance consequences section with specific enforcement actions | Non-Compliance |
-| 18 | Added approved password management systems reference | Section 5: Password Management |
+| # | Section | Before (v3) | After (v4) | Why |
+|---|---|---|---|---|
+| 1 | Purpose | "Promote user awareness of good password practices" | Awareness delivered through cyber-hygiene workshops | Makes the objective actionable (ISO A.6.3) |
+| 2 | §1.3 | New or changed passwords changed "if the system permits" | Temporary passwords must be changed immediately | Clearer trigger |
+| 3 | §1.4 | Reset via one-time code | Reset via one-time password, code or authenticator | Covers modern reset methods |
+| 4 | §1.5 | Use "Report Message", then delete | Treat as phishing and inform the IT team | Routes reports to people who can act (ISO A.6.8) |
+| 5 | §2.2 | Passwords "should" be actively defended | Passwords **must** be actively defended | Enforceable language |
+| 6 | §2.2.1 | "Software tool utilising encryption" | Memorised or stored in an encrypted password manager | Plain-language control |
+| 7 | §2.2.4 | Change when breach known or suspected; University "may" reset | Change on compromise **or any indicator of compromise (IoC)**; IT **must** act immediately (reset or suspend) | Event-driven change (SP 800-63B 5.1.1.2) |
+| 8 | §3.1 | Admin passwords "may only" be stored in an approved manager | **Must** be stored in an approved manager | Enforceable language |
+| 9 | §3.3.3 | (none) | Annual review of every administrator account | ASD E8 Restrict admin privileges, ISO A.5.18 |
+| 10 | §5.5 | (none) | Password manager mandatory for all privileged accounts | ISO A.5.17 |
+| 11 | §5.1 (old 5.2) | Passwords in scripts "should" be stored encrypted; clear memory after use | **Must** be stored encrypted in a separate file and directory | Keeps the outcome, drops implementation detail |
+| 12 | Old §5.1 | UI must not say which credential is wrong | Removed from the policy | Implementation detail; flagged to carry into the Standard |
+| 13 | Old §5.6 and 5.7 | Lockout logging, alerting and investigation | Moved to Password Standard §4 Monitoring and Alerts | Procedure belongs in the standard |
+| 14 | Whole document | Mixed spelling and terminology | Unified terms and spelling | Consistency across the suite |
 
-## Rationale
+## Still open
 
-The prior version relied on passive language ("should") which created ambiguity around whether controls were mandatory or recommended. It also lacked alignment with current NIST SP 800-63B guidance, particularly around forced rotation and breached credential screening. All 18 changes were designed to close these gaps and make the policy enforceable.
+§3.3.2 still says admin and system passwords "must be changed periodically". That should become event-driven once the Standard drops scheduled rotation (see the [roadmap](../roadmap/next_version.md)). The team's NIST CSF 2.0 analysis also flagged two policy gaps: no IAM principle (PR.AA-01) and no defined owner for authentication logs (PR.PS-04).

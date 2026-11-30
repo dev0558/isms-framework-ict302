@@ -42,3 +42,7 @@ Produced documentation linking each change to the gap it resolves and the framew
 **Currency:** All controls reflect 2024-2025 threat landscape and framework versions.
 
 **Traceability:** Every change linked to a framework clause and tracked in formal change history.
+
+**Honesty:** A recommendation is not reported as a change until it appears in the submitted document. Anything still open goes to the [roadmap](../roadmap/next_version.md).
+
+![Review pipeline](../assets/review-pipeline.svg)
