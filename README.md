@@ -197,6 +197,10 @@ isms-framework-ict302/
 
 GRC and policy writing · ISO/IEC 27001:2022 Annex A · NIST CSF 2.0 · NIST SP 800-63B · ASD Essential Eight · Australian Privacy Principles · SOCI Act 2018 · gap analysis · compliance traceability · policy versus standard versus procedure design · AI acceptable-use governance
 
+## Acknowledgement of Country
+
+I acknowledge that Murdoch University is situated on the lands of the Whadjuk and Binjareb Noongar people, the Traditional Custodians of the boodjar (country) on which the university stands. I pay my respects to their enduring and dynamic culture and to Noongar Elders past and present. That country has been a place of learning for thousands of years, and this project, completed through Murdoch University Dubai, is part of that continuing tradition.
+
 ## Author
 
 **Bhargav Raj Dutta**, Founder & CEO, Bytebash · Murdoch University Dubai, Class of 2025
