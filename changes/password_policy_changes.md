@@ -27,7 +27,26 @@ The policy states the principles. The [Password Standard](password_standard_chan
 | 11 | §5.1 (old 5.2) | Passwords in scripts "should" be stored encrypted; clear memory after use | **Must** be stored encrypted in a separate file and directory | Keeps the outcome, drops implementation detail |
 | 12 | Old §5.1 | UI must not say which credential is wrong | Removed from the policy | Implementation detail; flagged to carry into the Standard |
 | 13 | Old §5.6 and 5.7 | Lockout logging, alerting and investigation | Moved to Password Standard §4 Monitoring and Alerts | Procedure belongs in the standard |
-| 14 | Whole document | Mixed spelling and terminology | Unified terms and spelling | Consistency across the suite |
+| 14 | Whole document | Mixed Australian and US spelling | Spelling standardised (e.g. "authorised" → "authorized") | Consistency |
+
+## Client review (November 2025)
+
+The client's ITS reviewer praised three things in this version: the **cyber-hygiene awareness** emphasis (#1), the **stronger instructions on temporary passwords** (#2), and the **clearer password-manager references** (#6, #10).
+
+They also asked for more work:
+- Fix grammar, structure and duplicated NavexOne links.
+- Back prescriptive statements with an authoritative control reference.
+- Make terminology consistent ("Murdoch users", "Authorised users", "user").
+- Replace the legacy admin-rotation wording.
+- Align with NIST SP 800-63B:
+  - no periodic expiry
+  - passphrases over composition rules
+  - breached-password screening
+  - MFA as the policy-level default
+  - resets tied to an identity-proofing standard
+- Keep every configuration parameter in the Standard.
+
+Each of these is now an item on the [roadmap](../roadmap/next_version.md).
 
 ## Still open
 

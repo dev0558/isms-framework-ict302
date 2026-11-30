@@ -1,6 +1,6 @@
 # NIST CSF 2.0 Findings: My Four Documents
 
-The team ran a function-by-function NIST CSF 2.0 gap analysis across the whole ISMS suite. These are the **17 checks** that cover my four documents.
+The team ran a function-by-function NIST CSF 2.0 gap analysis across the whole ISMS suite. These are the **18 checks** that cover my four documents.
 
 ![Framework coverage](../assets/framework-coverage.svg)
 
@@ -19,6 +19,7 @@ The team ran a function-by-function NIST CSF 2.0 gap analysis across the whole I
 | PR.AA-01 | Identities and credentials managed | Password Policy | **Yes** | Relies on passwords, no access-control rules | Add an IAM principle |
 | PR.AA-01 | Identities and credentials managed | Password Standard | No | (none) | (none) |
 | PR.AA-05 | Access permissions defined | Password Standard | No | (none) | (none) |
+| PR.AT-01 | Personnel get awareness training | IT Conditions of Use | No | (none) | (none) |
 | PR.DS-02 | Data in transit protected | IT Conditions of Use | No | (none) | (none) |
 | PR.DS-02 | Data in transit protected | IT Infrastructure | **Yes** | No encryption requirement | Add encryption |
 | PR.PS-04 | Logs generated and available | Password Policy | **Yes** | Logs captured, but no owner defined | Name a log owner for retention |
@@ -32,18 +33,18 @@ The team ran a function-by-function NIST CSF 2.0 gap analysis across the whole I
 |---|---|---|
 | Govern | 6 | 4 |
 | Identify | 2 | 2 |
-| Protect | 6 | 3 |
+| Protect | 7 | 3 |
 | Detect | 1 | 0 |
 | Respond | 1 | 0 |
 | Recover | 1 | 0 |
-| **Total** | **17** | **9** |
+| **Total** | **18** | **9** |
 
 ## By document
 
 | Document | Checks | Gaps |
 |---|---|---|
 | IT Infrastructure Policy | 5 | 4 |
-| IT Conditions of Use Policy | 6 | 2 |
+| IT Conditions of Use Policy | 7 | 2 |
 | Password Policy | 3 | 2 |
 | Password Standard | 3 | 1 |
 

@@ -5,120 +5,174 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ISMS Control Room</title>
 <meta name="description" content="Interactive dashboard for the ICT302 ISMS framework review: 4 documents, 57 tracked changes, NIST SP 800-63B, NIST CSF 2.0 and Australian compliance mapping.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+/* Palette taken from Murdoch University's public site theme (Murdoch2025):
+   murdoch-red #E12744, red-800 #9E1331, aqua-600 #008481, aqua-800 #0F5252,
+   pink-600 #A12262, blue-800 #1B3C8A, yellow-100 #FEF2C7, neutral #574F46, ink #0B1213 */
 :root{
-  --bg:#070D1A;--panel:#0F1A30;--panel2:#13203B;--line:#22345A;--text:#E6EDF7;--muted:#8B9BB4;--dim:#5B6B88;
-  --teal:#2DD4BF;--blue:#38BDF8;--amber:#F59E0B;--rose:#F43F5E;--pink:#F472B6;--indigo:#818CF8;--green:#34D399;--slate:#64748B;
-  --chip:#16223B;--shadow:0 1px 0 rgba(255,255,255,.03) inset;
+  --bg:#F7F5F3;--panel:#FFFFFF;--panel2:#F7F5F3;--line:#E6E1DC;--text:#0B1213;--muted:#574F46;--dim:#857C74;
+  --accent:#E12744;--accent2:#9E1331;--ok:#008481;--warn:#774A10;--warn-bg:#FEF2C7;--next:#A12262;--none:#6B635B;--blue:#1B3C8A;
+  --chip:#F1EDE9;--onaccent:#FFFFFF;--shadow:0 1px 2px rgba(11,18,19,.06);
+  --hero:#9E1331;--hero2:#E12744;--deep:#0F5252;
 }
-:root[data-theme="light"]{
-  --bg:#F3F6FB;--panel:#FFFFFF;--panel2:#F1F5FB;--line:#D9E1EE;--text:#0E1A2F;--muted:#4B5B78;--dim:#7A88A3;
-  --teal:#0D9488;--blue:#0284C7;--amber:#B45309;--rose:#E11D48;--pink:#DB2777;--indigo:#4F46E5;--green:#059669;--slate:#64748B;
-  --chip:#EEF2F8;--shadow:0 1px 2px rgba(15,26,48,.06);
+:root[data-theme="dark"]{
+  --bg:#0B1213;--panel:#121C1E;--panel2:#17262A;--line:#24383C;--text:#F1F5F5;--muted:#A9B8BA;--dim:#728689;
+  --accent:#FF5A70;--accent2:#FF8A9B;--ok:#3FC1BB;--warn:#F2C75C;--warn-bg:#3A2E12;--next:#EDB8E4;--none:#A89F95;--blue:#93B4FF;
+  --chip:#17262A;--onaccent:#0B1213;--shadow:0 1px 0 rgba(255,255,255,.03) inset;
 }
-@media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]){
-    --bg:#F3F6FB;--panel:#FFFFFF;--panel2:#F1F5FB;--line:#D9E1EE;--text:#0E1A2F;--muted:#4B5B78;--dim:#7A88A3;
-    --teal:#0D9488;--blue:#0284C7;--amber:#B45309;--rose:#E11D48;--pink:#DB2777;--indigo:#4F46E5;--green:#059669;--slate:#64748B;
-    --chip:#EEF2F8;--shadow:0 1px 2px rgba(15,26,48,.06);
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1213;--panel:#121C1E;--panel2:#17262A;--line:#24383C;--text:#F1F5F5;--muted:#A9B8BA;--dim:#728689;
+    --accent:#FF5A70;--accent2:#FF8A9B;--ok:#3FC1BB;--warn:#F2C75C;--warn-bg:#3A2E12;--next:#EDB8E4;--none:#A89F95;--blue:#93B4FF;
+    --chip:#17262A;--onaccent:#0B1213;--shadow:0 1px 0 rgba(255,255,255,.03) inset;
   }
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--text);font:15px/1.5 'Segoe UI',Inter,system-ui,-apple-system,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font:14.5px/1.55 Poppins,'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .mono{font-family:ui-monospace,'SFMono-Regular',Consolas,Menlo,monospace}
-a{color:var(--teal)}
-.wrap{max-width:1240px;margin:0 auto;padding:24px 16px 64px}
-header{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
-.brand .prompt{color:var(--teal);font-size:13px;margin:0 0 6px}
-.brand h1{margin:0;font-size:clamp(28px,4.5vw,44px);letter-spacing:-.02em;line-height:1.05}
-.brand p{margin:6px 0 0;color:var(--muted)}
+a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px 64px}
+
+/* hero band in Murdoch red */
+.hero{background:var(--hero);color:#fff;position:relative;overflow:hidden;border-radius:0 0 22px 22px;margin:0 -16px 20px;padding:28px 32px 30px}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--hero2)}
+.hero::after{content:"";position:absolute;right:-90px;top:-120px;width:380px;height:380px;border-radius:50%;background:var(--hero2);opacity:.55}
+.hero .ring{position:absolute;right:120px;bottom:-140px;width:260px;height:260px;border-radius:50%;border:28px solid var(--deep);opacity:.6}
+header{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.brand .eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#FFD9DF;margin:0 0 8px}
+.brand .prompt{color:#FFE7EB;font-size:12.5px;margin:0 0 6px;opacity:.9}
+.brand h1{margin:0;font-size:clamp(30px,4.8vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.brand p.lede{margin:8px 0 0;color:#FFEFF1;max-width:640px}
 .hdr-actions{display:flex;gap:8px;align-items:center}
 button{font:inherit;color:inherit;cursor:pointer}
-.btn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--text)}
-.btn:hover{border-color:var(--teal)}
-.btn:focus-visible,.chip:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--text);font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.hero .btn{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
+.hero .btn:hover{background:#fff;color:var(--hero)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.kpi::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--c,var(--teal))}
-.kpi .v{font-size:32px;font-weight:800;line-height:1.1;color:var(--c,var(--teal))}
-.kpi .l{color:var(--muted);font-size:13px}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--accent))}
+.kpi .v{font-size:32px;font-weight:800;line-height:1.1;color:var(--c,var(--accent))}
+.kpi .l{color:var(--text);font-size:13px;font-weight:500}
 .kpi .s{color:var(--dim);font-size:12px;margin-top:2px}
 
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}
-.card h2{margin:0 0 4px;font-size:17px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.card h2{margin:0 0 4px;font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.card h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
 .card .sub{margin:0 0 14px;color:var(--muted);font-size:13px}
 .span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}
 
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.chip{border:1px solid var(--line);background:var(--chip);color:var(--muted);border-radius:999px;padding:5px 11px;font-size:13px}
-.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#04221E;font-weight:700}
-.search{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--text);font:inherit;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--muted);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--onaccent);font-weight:600}
+.search{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--text);font:inherit;margin-bottom:10px}
 .tablewrap{max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:12px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{position:sticky;top:0;background:var(--panel2);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);z-index:1}
+th{position:sticky;top:0;background:var(--panel2);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);z-index:1}
 tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:color-mix(in srgb,var(--accent) 5%,transparent)}
 .tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:6px;background:var(--chip);color:var(--muted);margin:1px 3px 1px 0;white-space:nowrap}
 .doc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .count{color:var(--dim);font-size:12px;margin-top:8px}
-.new{color:var(--teal);font-weight:700;font-size:11px;letter-spacing:.06em}
+.new{color:var(--accent);font-weight:700;font-size:11px;letter-spacing:.06em}
 
 .score{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
 .donut{width:150px;height:150px}
 .srow{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
 .srow:last-child{border-bottom:none}
-.pill{font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
-.p-done{color:var(--green)}.p-part{color:var(--amber)}.p-next{color:var(--pink)}.p-none{color:var(--slate)}
+.pill{font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.p-done{color:var(--ok)}.p-part{color:var(--warn);background:var(--warn-bg)}.p-next{color:var(--next)}.p-none{color:var(--none)}
 
 .heat{display:grid;grid-template-columns:minmax(110px,1.3fr) repeat(4,1fr);gap:6px;font-size:12.5px}
 .heat .h{color:var(--muted);font-size:11.5px;text-align:center;align-self:end;line-height:1.2}
-.heat .r{color:var(--text);align-self:center}
+.heat .r{color:var(--text);align-self:center;font-weight:500}
 .cell{border-radius:8px;padding:8px 4px;text-align:center;font-weight:700;border:1px solid var(--line);min-height:38px;display:flex;align-items:center;justify-content:center}
 .cell.na{color:var(--dim);font-weight:400;background:transparent;border-style:dashed}
-.cell.ok{background:color-mix(in srgb,var(--teal) 22%,transparent);color:var(--teal)}
-.cell.gap{background:color-mix(in srgb,var(--rose) 22%,transparent);color:var(--rose)}
-.cell.mix{background:color-mix(in srgb,var(--amber) 22%,transparent);color:var(--amber)}
+.cell.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.cell.gap{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.cell.mix{background:var(--warn-bg);color:var(--warn)}
 
 .acct{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .bars{display:grid;gap:14px}
 .bar-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:4px}
 .track{height:14px;background:var(--panel2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
 .fill{height:100%;border-radius:999px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
-.note{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.note{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--panel2);border-left:4px solid var(--accent);font-size:13px;color:var(--muted)}
 .note b{color:var(--text)}
 
 .road{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.lane h3{margin:0 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.lane h3{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .item{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);margin-bottom:8px;font-size:13.5px;cursor:pointer}
-.item input{margin-top:3px;accent-color:var(--teal);width:16px;height:16px;flex:none}
+.item input{margin-top:3px;accent-color:var(--ok);width:16px;height:16px;flex:none}
 .item.done span{text-decoration:line-through;color:var(--dim)}
 .item small{display:block;color:var(--dim);font-size:11.5px}
 .meter{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .meter .track{flex:1;height:16px}
 .meter b{font-size:22px;min-width:64px;text-align:right}
 
-.quiz .q{font-size:16px;margin:4px 0 14px;min-height:48px}
+.quiz .q{font-size:16px;font-weight:500;margin:4px 0 14px;min-height:48px}
 .quiz .opts{display:flex;gap:10px;flex-wrap:wrap}
 .quiz .ans{margin-top:12px;font-size:13.5px;color:var(--muted);min-height:60px}
-.quiz .ans b.ok{color:var(--green)}.quiz .ans b.no{color:var(--rose)}
+.quiz .ans b.ok{color:var(--ok)}.quiz .ans b.no{color:var(--accent)}
 .quiz .meta{display:flex;justify-content:space-between;color:var(--dim);font-size:12.5px;margin-bottom:6px}
-.btn.big{padding:10px 18px;font-weight:700}
-.btn.yes{border-color:var(--green);color:var(--green)}.btn.nope{border-color:var(--rose);color:var(--rose)}
+.btn.big{padding:10px 18px;font-weight:600}
+.btn.yes{border-color:var(--ok);color:var(--ok)}.btn.nope{border-color:var(--accent);color:var(--accent)}
+.btn.yes:hover{background:var(--ok);color:var(--onaccent)}.btn.nope:hover{background:var(--accent);color:var(--onaccent)}
 
 .cmap{display:grid;gap:8px}
 .crow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:13px}
-.crow .fw{font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--indigo);min-width:58px}
+.crow .fw{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--blue);min-width:58px}
 
-footer{margin-top:28px;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+/* suite section */
+.section-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:40px 0 14px;padding-bottom:12px;border-bottom:3px solid var(--accent)}
+.section-head h2{margin:0;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.01em}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--accent)}
+th .arr{opacity:.6;font-size:10px}
+tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
+.mtag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;padding:1px 6px;border-radius:999px;background:var(--accent);color:var(--onaccent);margin-left:6px;vertical-align:1px}
+.mini{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--panel2);border:1px solid var(--line);min-width:70px}
+.mini span{display:block;height:100%}
+.minilbl{font-size:11.5px;color:var(--dim);white-space:nowrap}
+.fnbars{display:grid;gap:10px}
+.fnrow{display:grid;grid-template-columns:84px 1fr 62px;gap:10px;align-items:center;font-size:13px}
+.fnrow .track{height:18px}
+.glist,.clist{max-height:460px;overflow:auto;display:grid;gap:8px;padding-right:4px}
+.gi,.ci{border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:10px 12px;font-size:13px}
+.gi .top,.ci .top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:4px}
+.gi .id{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--blue);font-weight:600}
+.gi .fix,.ci .fix{color:var(--muted);margin-top:4px}
+.gi .fix b,.ci .fix b{color:var(--ok);font-weight:600}
+.gi.mine,.ci.mine{border-left:4px solid var(--accent)}
+.fwb{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--blue);text-transform:uppercase}
+.p-no{color:var(--accent)}
+.review{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.review h3{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.review ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.review li{border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:9px 11px;font-size:13px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.review li .rm{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--dim);white-space:nowrap}
+.quote{margin:0 0 14px;padding:10px 14px;border-left:4px solid var(--accent);background:var(--panel2);border-radius:0 10px 10px 0;color:var(--text);font-size:13.5px}
+@media (max-width:1000px){.review{grid-template-columns:1fr}.kpis.k4{grid-template-columns:repeat(2,1fr)}}
+footer{margin-top:28px;padding-top:16px;border-top:3px solid var(--accent);color:var(--dim);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 
 @media (max-width:1000px){
   .kpis{grid-template-columns:repeat(3,1fr)}
   .span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}
 }
 @media (max-width:640px){
+  .hero{padding:24px 16px 26px}
+  .hero::after{width:220px;height:220px;right:-80px;top:-90px}
+  .hero .ring{display:none}
   .kpis{grid-template-columns:repeat(2,1fr)}
   .score{grid-template-columns:1fr;justify-items:center}
   .score .list{width:100%}
@@ -131,24 +185,27 @@ footer{margin-top:28px;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:
 </head>
 <body>
 <div class="wrap">
+  <div class="hero"><span class="ring" aria-hidden="true"></span>
   <header>
     <div class="brand">
-      <p class="prompt mono">$ isms status --scope bhargav --term ICT302</p>
+      <p class="eyebrow">Murdoch University Dubai · ICT302 Capstone · 2025</p>
       <h1>ISMS Control Room</h1>
-      <p>Four security policies, audited and rebuilt against ISO 27001, NIST CSF 2.0, SP 800-63B and the Essential Eight.</p>
+      <p class="lede">Four security policies I audited and rebuilt against ISO 27001, NIST CSF 2.0, SP 800-63B and the Essential Eight, inside a 21-document university ISMS.</p>
+      <p class="prompt mono" style="margin-top:12px">$ isms status --scope bhargav --term ICT302</p>
     </div>
     <div class="hdr-actions">
       <a class="btn" href="https://github.com/dev0558/isms-framework-ict302" style="text-decoration:none">Repository</a>
       <button class="btn" id="themeBtn" aria-label="Toggle colour theme">Theme</button>
     </div>
   </header>
+  </div>
 
   <section class="kpis" aria-label="Key figures">
-    <div class="kpi" style="--c:var(--teal)"><div class="v">4</div><div class="l">documents owned</div><div class="s">of a 21-document suite</div></div>
-    <div class="kpi" style="--c:var(--amber)"><div class="v" id="kChanges">57</div><div class="l">tracked changes</div><div class="s">+6 in the v10 draft</div></div>
-    <div class="kpi" style="--c:var(--pink)"><div class="v">7/8</div><div class="l">SP 800-63B gaps</div><div class="s">2 done · 3 partial · 2 next</div></div>
-    <div class="kpi" style="--c:var(--rose)"><div class="v">9/17</div><div class="l">CSF 2.0 gaps</div><div class="s">mostly Govern and Identify</div></div>
-    <div class="kpi" style="--c:var(--indigo)"><div class="v">8/11</div><div class="l">AU rows Full</div><div class="s">E8 · SOCI · APPs</div></div>
+    <div class="kpi" style="--c:var(--accent)"><div class="v">4</div><div class="l">documents owned</div><div class="s">of a 21-document suite</div></div>
+    <div class="kpi" style="--c:var(--ok)"><div class="v" id="kChanges">57</div><div class="l">tracked changes</div><div class="s">+6 in the v10 draft</div></div>
+    <div class="kpi" style="--c:var(--next)"><div class="v">7/8</div><div class="l">SP 800-63B gaps</div><div class="s">2 done · 3 partial · 2 next</div></div>
+    <div class="kpi" style="--c:var(--accent2)"><div class="v">9/18</div><div class="l">CSF 2.0 gaps</div><div class="s">mostly Govern and Identify</div></div>
+    <div class="kpi" style="--c:var(--blue)"><div class="v">8/11</div><div class="l">AU rows Full</div><div class="s">E8 · SOCI · APPs</div></div>
   </section>
 
   <div class="grid">
@@ -190,6 +247,35 @@ footer{margin-top:28px;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:
       <div class="note"><b>Pattern:</b> 6 of 9 gaps sit in Govern and Identify (review cycles, accountability, asset inventory), the controls that make technical controls auditable.</div>
     </section>
 
+    <!-- client review -->
+    <section class="card span-12" aria-labelledby="h-client">
+      <h2 id="h-client">Client review: Password Policy</h2>
+      <p class="sub">Written feedback from the client's ITS reviewer, November 2025, mapped to what landed and where each point sits on the roadmap.</p>
+      <p class="quote">Direction set by the review: align to NIST SP 800-63B, and keep principles in the Policy and specifics in the Standard.</p>
+      <div class="review">
+        <div><h3 style="color:var(--ok)">Praised</h3><ul>
+          <li><span>Cyber-hygiene awareness emphasis</span><span class="pill p-done">LANDED</span></li>
+          <li><span>Stronger temporary-password instructions</span><span class="pill p-done">LANDED</span></li>
+          <li><span>Clearer password-manager references</span><span class="pill p-done">LANDED</span></li>
+          <li><span>Procedure moved into the Standard (lockout logging, §4)</span><span class="pill p-part">PARTIAL</span></li>
+        </ul></div>
+        <div><h3 style="color:var(--accent)">NIST alignment asked for</h3><ul>
+          <li><span>Remove periodic expiry</span><span class="rm">roadmap #1</span></li>
+          <li><span>Breached-password screening</span><span class="rm">#2</span></li>
+          <li><span>Passphrases over composition rules</span><span class="rm">#4</span></li>
+          <li><span>MFA as the policy-level default</span><span class="rm">#5</span></li>
+          <li><span>Resets tied to identity proofing (SP 800-63A)</span><span class="rm">#6</span></li>
+        </ul></div>
+        <div><h3 style="color:var(--next)">Quality fixes asked for</h3><ul>
+          <li><span>Retire legacy admin-rotation wording</span><span class="rm">#7</span></li>
+          <li><span>All configuration parameters into the Standard</span><span class="rm">#8</span></li>
+          <li><span>One consistent term for users</span><span class="rm">#12</span></li>
+          <li><span>Grammar, structure, duplicate NavexOne links</span><span class="rm">#12</span></li>
+          <li><span>Cite an authority for prescriptive statements</span><span class="rm">#12</span></li>
+        </ul></div>
+      </div>
+    </section>
+
     <!-- before/after -->
     <section class="card span-7" aria-labelledby="h-ba">
       <h2 id="h-ba">Password Standard: v2 → v3 by account type</h2>
@@ -210,7 +296,7 @@ footer{margin-top:28px;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:
     <section class="card span-8" aria-labelledby="h-road">
       <h2 id="h-road">Close the gaps</h2>
       <p class="sub">The v-next roadmap. Tick items to simulate shipping them and watch maturity climb. Saved in your browser only.</p>
-      <div class="meter"><div class="track"><div class="fill" id="mFill" style="width:0;background:linear-gradient(90deg,var(--rose),var(--amber),var(--green))"></div></div><b id="mPct">0%</b></div>
+      <div class="meter"><div class="track"><div class="fill" id="mFill" style="width:0;background:linear-gradient(90deg,var(--accent),var(--next),var(--ok))"></div></div><b id="mPct">0%</b></div>
       <div class="road" id="road"></div>
       <button class="btn" id="resetRoad" style="margin-top:4px">Reset</button>
     </section>
@@ -230,9 +316,58 @@ footer{margin-top:28px;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:
     </section>
   </div>
 
+  <div class="section-head">
+    <div>
+      <h2>The whole suite</h2>
+      <p>All 21 documents and the team's analysis. My four documents are marked in red.</p>
+    </div>
+  </div>
+
+  <section class="kpis k4" aria-label="Suite figures">
+    <div class="kpi" style="--c:var(--accent)"><div class="v">21</div><div class="l">documents reviewed</div><div class="s" id="sWords"></div></div>
+    <div class="kpi" style="--c:var(--accent2)"><div class="v" id="sCsf"></div><div class="l">CSF 2.0 gaps / checks</div><div class="s">across 19 documents</div></div>
+    <div class="kpi" style="--c:var(--ok)"><div class="v" id="sCm"></div><div class="l">compliance rows Full</div><div class="s" id="sCmS"></div></div>
+    <div class="kpi" style="--c:var(--blue)"><div class="v" id="sMust"></div><div class="l">"must" statements</div><div class="s" id="sShould"></div></div>
+  </section>
+
+  <div class="grid">
+    <section class="card span-12" aria-labelledby="h-reg">
+      <h2 id="h-reg">Document register</h2>
+      <p class="sub">Click a column to sort. "Must" counts enforceable statements; CSF bars show gaps out of checks; the compliance bar splits Full, Partial and None.</p>
+      <div class="tablewrap" style="max-height:560px">
+        <table>
+          <thead><tr id="regHead"></tr></thead>
+          <tbody id="regRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card span-5" aria-labelledby="h-fn">
+      <h2 id="h-fn">CSF 2.0 gaps by function</h2>
+      <p class="sub">Share of checks that found a gap, whole suite.</p>
+      <div class="fnbars" id="fnBars"></div>
+      <div class="note"><b>Govern is the weak spot:</b> more than half its checks found gaps, mostly missing review cycles, communication plans and accountability.</div>
+    </section>
+
+    <section class="card span-7" aria-labelledby="h-gaps">
+      <h2 id="h-gaps">Gap explorer</h2>
+      <p class="sub">Every CSF 2.0 gap the team found, with the recommended fix.</p>
+      <div class="chips" id="gapChips" role="group" aria-label="Filter gaps by function"></div>
+      <div class="glist" id="gapList"></div>
+    </section>
+
+    <section class="card span-12" aria-labelledby="h-cm">
+      <h2 id="h-cm">Compliance explorer</h2>
+      <p class="sub">Essential Eight, Australian Privacy Principles, SOCI Act and NIST CSF requirements mapped to suite documents.</p>
+      <div class="chips" id="fwChips" role="group" aria-label="Filter by framework"></div>
+      <div class="chips" id="alChips" role="group" aria-label="Filter by alignment"></div>
+      <div class="clist" id="cmList"></div>
+    </section>
+  </div>
+
   <footer>
     <span>ICT302 Capstone · Murdoch University Dubai · 2025 · Bhargav Raj Dutta</span>
-    <span>Figures from the submitted documents. Full policies remain institutional property.</span>
+    <span>Student capstone project, not an official Murdoch University publication. Colours follow the university palette; figures come from the submitted documents, which remain institutional property.</span>
   </footer>
 </div>
 
@@ -250,10 +385,10 @@ footer{margin-top:28px;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:
 
   // ---------- data ----------
   const DOCS={
-    PS:{name:'Password Standard',ver:'v2 → v3',color:'var(--teal)'},
-    PP:{name:'Password Policy',ver:'v3 → v4',color:'var(--blue)'},
-    CU:{name:'Conditions of Use',ver:'v8 → v9',color:'var(--indigo)'},
-    IN:{name:'Infrastructure',ver:'v1 → v2',color:'var(--amber)'}
+    PS:{name:'Password Standard',ver:'v2 → v3',color:'var(--accent)'},
+    PP:{name:'Password Policy',ver:'v3 → v4',color:'var(--ok)'},
+    CU:{name:'Conditions of Use',ver:'v8 → v9',color:'var(--blue)'},
+    IN:{name:'Infrastructure',ver:'v1 → v2',color:'var(--next)'}
   };
   const C=[
     ['PS','Standard user','Min length 8 → 12','800-63B 5.1.1.1|A.5.17'],
@@ -343,7 +478,7 @@ footer{margin-top:28px;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:
     ['5.1.1.2','Breach screening','next'],['5.1.1.2','No periodic expiry','next'],['5.1.1.2','Change on compromise','done'],
     ['5.2.1','MFA for privileged','done'],['5.2.2','Rate limiting','part']
   ];
-  const PL={done:['DONE','p-done','var(--green)'],part:['PARTIAL','p-part','var(--amber)'],next:['V4','p-next','var(--pink)'],none:['NO GAP','p-none','var(--slate)']};
+  const PL={done:['DONE','p-done','var(--ok)'],part:['PARTIAL','p-part','var(--warn)'],next:['V4','p-next','var(--next)'],none:['NO GAP','p-none','var(--none)']};
   document.getElementById('scoreList').innerHTML=S.map(s=>`<div class="srow"><span class="mono" style="color:var(--blue);font-size:12px">${s[0]}</span><span>${s[1]}</span><span class="pill ${PL[s[2]][1]}">${PL[s[2]][0]}</span></div>`).join('');
   const circ=2*Math.PI*60; let off=0; const order=['done','part','next','none'];
   document.getElementById('donut').innerHTML=order.map(k=>{const n=S.filter(s=>s[2]===k).length;const len=circ*n/8;const el=`<circle r="60" stroke="${PL[k][2]}" stroke-dasharray="${len-2} ${circ}" stroke-dashoffset="${-off}"/>`;off+=len;return el}).join('');
@@ -352,7 +487,7 @@ footer{margin-top:28px;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:
   const H={ // [checks,gaps] per function per doc: PS, PP, CU, IN
     Govern:[[1,1],[1,0],[3,2],[1,1]],
     Identify:[null,null,null,[2,2]],
-    Protect:[[2,0],[2,2],[1,0],[1,1]],
+    Protect:[[2,0],[2,2],[2,0],[1,1]],
     Detect:[null,null,[1,0],null],
     Respond:[null,null,[1,0],null],
     Recover:[null,null,null,[1,0]]
@@ -377,8 +512,8 @@ footer{margin-top:28px;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:
   ac.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;ac.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));showAcct(+b.dataset.i)};
   function bar(label,v,max,color){return `<div><div class="bar-label"><span>${label}</span><span class="mono">${v}</span></div><div class="track"><div class="fill" style="width:0;background:${color}" data-w="${Math.round(v/max*100)}"></div></div></div>`}
   function showAcct(i){
-    const a=A[i]; let h=bar('Min length · v2',a[1],40,'var(--slate)')+bar('Min length · v3',a[2],40,a[2]>a[1]?'var(--teal)':'var(--amber)');
-    if(a[3]!==null) h+=bar('Lockout minutes · v2',a[3],60,'var(--slate)')+bar('Lockout minutes · v3',a[4],60,a[4]>a[3]?'var(--teal)':'var(--amber)');
+    const a=A[i]; let h=bar('Min length · v2',a[1],40,'var(--none)')+bar('Min length · v3',a[2],40,a[2]>a[1]?'var(--ok)':'var(--accent)');
+    if(a[3]!==null) h+=bar('Lockout minutes · v2',a[3],60,'var(--none)')+bar('Lockout minutes · v3',a[4],60,a[4]>a[3]?'var(--ok)':'var(--accent)');
     else h+='<div class="bar-label"><span>Lockout</span><span>permanent after 3 tries (unchanged)</span></div>';
     const el=document.getElementById('bars'); el.innerHTML=h;
     requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')));
@@ -399,11 +534,11 @@ footer{margin-top:28px;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:
 
   // ---------- roadmap ----------
   const R={
-    'P1 · Authentication':[['Remove scheduled rotation','800-63B 5.1.1.2'],['Breached-password screening','800-63B 5.1.1.2'],['Azure admin min 15 / max 127','800-63B 5.1.1.1'],['Drop composition rules','800-63B 5.1.1.2'],['Throttling + CAPTCHA','800-63B 5.2.2'],['≥ 2 MFA methods','E8 MFA'],['IAM principle + log owner','CSF PR.AA-01, PR.PS-04']],
+    'P1 · Authentication':[['Remove scheduled rotation','800-63B 5.1.1.2 · Client'],['Breached-password screening','800-63B 5.1.1.2 · Client'],['MFA as policy-level default','Client'],['Identity-proofed resets','SP 800-63A · Client'],['Config parameters into the Standard','Client'],['Editorial pass: terms, links, references','Client'],['Azure admin min 15 / max 127','800-63B 5.1.1.1'],['Drop composition rules','800-63B 5.1.1.2 · Client'],['Throttling + CAPTCHA','800-63B 5.2.2'],['≥ 2 MFA methods','E8 MFA'],['IAM principle + log owner','CSF PR.AA-01, PR.PS-04']],
     'P2 · Infrastructure':[['Encryption at rest and in transit','CSF PR.DS-02'],['HW + SW asset inventory','CSF ID.AM-01/02'],['Measurable 99.9% availability','A.8.14'],['Review cycle','CSF GV.PO-02'],['Unsolicited PII handling','APP 4']],
     'P3 · Conditions of Use':[['Ship v10 BYOD baseline','Change log'],['24h incident reporting','SOCI'],['App control + macro rules','E8'],['Accountability + review cycle','CSF GV.SC-02']]
   };
-  const laneColor=['var(--rose)','var(--amber)','var(--indigo)'];
+  const laneColor=['var(--accent)','var(--next)','var(--blue)'];
   let done={}; try{done=JSON.parse(store('isms-road')||'{}')||{}}catch(e){done={}}
   const road=document.getElementById('road'); let idx=0,total=0;
   road.innerHTML=Object.keys(R).map((lane,li)=>`<div class="lane"><h3 style="color:${laneColor[li]}">${lane}</h3>`+R[lane].map(it=>{const id='r'+(idx++);total++;return `<label class="item${done[id]?' done':''}"><input type="checkbox" data-id="${id}" ${done[id]?'checked':''}><span>${esc(it[0])}<small>${esc(it[1])}</small></span></label>`}).join('')+'</div>').join('');
@@ -417,6 +552,63 @@ footer{margin-top:28px;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:
   road.onchange=e=>{const c=e.target;if(!c.dataset.id)return;done[c.dataset.id]=c.checked;c.closest('.item').classList.toggle('done',c.checked);store('isms-road',JSON.stringify(done));meter()};
   document.getElementById('resetRoad').onclick=()=>{done={};store('isms-road','{}');road.querySelectorAll('input').forEach(i=>{i.checked=false;i.closest('.item').classList.remove('done')});meter()};
   requestAnimationFrame(meter);
+
+  // ---------- suite ----------
+  const SUITE={"reg":[{"k":"PS","n":"Password Standard","t":"Standard","dom":"Identity","num":"3051","w":1674,"must":19,"should":3,"cc":3,"cg":1,"f":2,"p":0,"no":0,"mine":true},{"k":"PP","n":"Password Policy","t":"Policy","dom":"Identity","num":"3050","w":868,"must":26,"should":2,"cc":3,"cg":2,"f":4,"p":0,"no":0,"mine":true},{"k":"CU","n":"IT Conditions of Use Policy","t":"Policy","dom":"Governance","num":"2870","w":1308,"must":23,"should":5,"cc":7,"cg":2,"f":4,"p":2,"no":0,"mine":true},{"k":"IN","n":"IT Infrastructure Policy","t":"Policy","dom":"Infrastructure","num":"2861","w":927,"must":14,"should":2,"cc":5,"cg":4,"f":0,"p":1,"no":0,"mine":true},{"k":"ISP","n":"ICT Security Policy","t":"Policy","dom":"Governance","num":"3048","w":1590,"must":38,"should":0,"cc":15,"cg":0,"f":0,"p":1,"no":1,"mine":false},{"k":"ISS","n":"ICT Security Standard","t":"Standard","dom":"Governance","num":"2864","w":3823,"must":49,"should":8,"cc":22,"cg":0,"f":0,"p":5,"no":1,"mine":false},{"k":"PRV","n":"Privacy Policy","t":"Policy","dom":"Governance","num":"","w":1055,"must":13,"should":0,"cc":1,"cg":0,"f":2,"p":0,"no":0,"mine":false},{"k":"MOE","n":"Managed Operating Environment Standard","t":"Standard","dom":"Infrastructure","num":"2857","w":1469,"must":1,"should":0,"cc":5,"cg":4,"f":0,"p":2,"no":1,"mine":false},{"k":"EUP","n":"EUC Device Provisioning Policy","t":"Policy","dom":"Infrastructure","num":"2878","w":1979,"must":34,"should":1,"cc":7,"cg":7,"f":0,"p":1,"no":0,"mine":false},{"k":"EUS","n":"EUC Device Support Guidelines","t":"Guidelines","dom":"Infrastructure","num":"2862","w":1012,"must":1,"should":0,"cc":1,"cg":1,"f":0,"p":1,"no":1,"mine":false},{"k":"ICP","n":"Information Classification Policy","t":"Policy","dom":"Information","num":"3237","w":407,"must":3,"should":0,"cc":4,"cg":0,"f":2,"p":0,"no":0,"mine":false},{"k":"ICR","n":"Information Classification Procedure","t":"Procedure","dom":"Information","num":"3313","w":1013,"must":3,"should":3,"cc":0,"cg":0,"f":0,"p":0,"no":0,"mine":false},{"k":"IMP","n":"Information Management Policy","t":"Policy","dom":"Information","num":"3238","w":624,"must":0,"should":1,"cc":7,"cg":7,"f":1,"p":4,"no":0,"mine":false},{"k":"IMR","n":"Information Management Procedure","t":"Procedure","dom":"Information","num":"3240","w":599,"must":1,"should":1,"cc":0,"cg":0,"f":0,"p":0,"no":0,"mine":false},{"k":"EMP","n":"Email and Electronic Messaging Policy","t":"Policy","dom":"Comms","num":"2757","w":1531,"must":31,"should":4,"cc":6,"cg":5,"f":0,"p":2,"no":0,"mine":false},{"k":"EMG","n":"Email and Electronic Messaging Guidelines","t":"Guidelines","dom":"Comms","num":"2881","w":968,"must":14,"should":4,"cc":1,"cg":1,"f":0,"p":0,"no":0,"mine":false},{"k":"IRP","n":"Incident Management Policy","t":"Policy","dom":"Operations","num":"","w":786,"must":1,"should":3,"cc":1,"cg":1,"f":0,"p":1,"no":0,"mine":false},{"k":"IRR","n":"Incident Management Procedures","t":"Procedure","dom":"Operations","num":"","w":990,"must":2,"should":2,"cc":3,"cg":3,"f":2,"p":0,"no":0,"mine":false},{"k":"VMP","n":"Vulnerability Management Procedure","t":"Procedure","dom":"Operations","num":"2869","w":1434,"must":3,"should":1,"cc":11,"cg":1,"f":0,"p":2,"no":0,"mine":false},{"k":"CMG","n":"Change Management Guidelines","t":"Guidelines","dom":"Operations","num":"","w":910,"must":0,"should":0,"cc":1,"cg":1,"f":1,"p":5,"no":0,"mine":false},{"k":"SDM","n":"IT Service Delivery and Management Policy","t":"Policy","dom":"Operations","num":"","w":832,"must":0,"should":1,"cc":5,"cg":4,"f":1,"p":3,"no":1,"mine":false}],"fn":{"Govern":[27,16],"Identify":[23,7],"Protect":[34,10],"Detect":[10,3],"Respond":[9,5],"Recover":[5,3]},"cm":[["Essential Eight","Patching Application",["ISS"],"Partial","Add a new Section 7.1.1 to define the required frequency for vulnerability management scans.",6],["Essential Eight","Patching Operating System",["ISS"],"Partial","This has been addressed in the newly created Section 7.1.1. aligned with the patching application requirement.",4],["Essential Eight","Patching Operating System",["VMP"],"Partial","Change the scanning frequency from ‘weekly’ to ‘daily’",1],["Essential Eight","Patching Operating System",["VMP"],"Partial","Change the scanning frequency from ‘On Demand’ to ‘fortnightly’",1],["Essential Eight","Multi-Factor Authentication",["ISS"],"Partial","Add a section 11.1.8.1. to include MFA requirement Add a section 12.1.8. to include MFA requirement",1],["Essential Eight","Restrict administrative privileges",["ISS"],"Partial","Add a Section 10.4.6. to address this requirement",1],["Essential Eight","Application Control",["ISS"],"Partial","Add a Section 11.1.4. to address this gap by including these areas",3],["Essential Eight","Regular Backups",["ISS"],"None","Add Sections 5.5. – 5.9. to address backup creation retention, security, restoration, and access control.",5],["Essential Eight","Patching Applications",["EUS"],"Partial","No defined SLAs (critical/high), no compliance dashboard/reporting cadence",1],["Essential Eight","Application Control",["MOE"],"None","Publish Application Control Standard (WDAC/AppLocker: publisher/hash/path rules),",1],["Essential Eight","Configure Microsoft Office Macros",["EUS"],"None","Publish an Office Macro Policy: block internet‑origin macros, allow only signed macros, define trusted locations; enforce via GPO/Intune;…",1],["Essential Eight","User Application Hardening",["MOE"],"Partial","Adopt Microsoft Security Baselines/CIS Benchmarks and enable ASR rules; document browser/PDF hardening, legacy component disablement;…",2],["APPs","APP1- Open & transparent management of personal information",["EMP"],"Partial","Cross‑reference and publish the University Privacy Policy and a Privacy Management Plan; define roles, PI inventories, and review cadence.",1],["APPs","APP 6 - Use and disclosure",["EMP"],"Partial","Publish a Use & Disclosure Standard for PI, with consent management, purpose limitation checks, and logging requirements.",1],["APPs","APP 11 - Security of personal information",["MOE"],"Partial","",1],["APPs","APP 6 – Use or disclosure of personal information",["ISP"],"Partial","Add Section 2.16. to address these gaps by establishing clear rules for AI use, prohibiting entry of personal or sensitive data into…",1],["APPs","APP 11 – Security of personal information",["ISP"],"None","",1],["Essential Eight","Application Control",["CU"],"Partial","Addition of more details that if some malware is used or hardware is being used for some other purpose than strict action must be taken…",1],["Essential Eight","Patch operating systems",["CU"],"Full","All the systems must be updated every 6 months, and it can be added in the policy as well to make it more applicable",1],["Essential Eight","Configure the Microsoft Office macro settings",["CU"],"Partial","A new line can be added to restrict the use of any unsigned macros in the Ms office applications",1],["Essential Eight","Restrict administrative privileges",["PS"],"Full","Yearly review of the admin access account must be done",1],["Essential Eight","Multi-Factor Authentication (MFA",["PS","PP"],"Full","A new statement can be added where it must be needed to add at least 2 devices for multifactor authentication so a backup it will be helpful",1],["Essential Eight","Application Control",["PP"],"Full","It must be a compulsory step for everyone who is using the university related software and applications to promote security and reduce the…",1],["Essential Eight","Application Patching",["CMG"],"Partial","Add Patch Management Standard with timelines (48h critical / 14d non-critical).",1],["Essential Eight","Operating System Patching",["CMG"],"Partial","Include testing and rollback verification in Step 6 (Implementation).",1],["Essential Eight","Multi-Factor Authentication (MFA",["SDM"],"None","Add clause in Section 3: Access Management requiring MFA for all admin accounts.",1],["Essential Eight","Restrict Administrative Privileges",["SDM"],"Partial","Add quarterly admin privilege audit.",1],["Essential Eight","Application Control",["CMG"],"Partial","Add reference to Application Whitelisting in Standard Operating Procedures.",1],["Essential Eight","Regular Backups",["SDM"],"Partial","Add monthly backup restore verification clause.",1],["Essential Eight","Incident Response",["IRR"],"Full","Maintain annual test of Incident Response process.",1],["Essential Eight","User Application Hardening",["CMG"],"Partial","Add Hardening Checklist aligned to ASD E8 maturity.",1],["SOCI Act","s30BD – Cyber Incident Reporting",["IRR"],"Full","Maintain SOCI compliance by annual verification of response timings.",1],["SOCI Act","Part 2B – Critical Infrastructure Risk Management Program (CIRMP",["CMG"],"Partial","Add mapping of CIRMP controls to Murdoch critical-asset register.",1],["SOCI Act","s30AB – Risk Management Program Review",["SDM"],"Partial","Add annual review statement referencing SOCI Part 2B.",1],["APPs","Use or Disclosure of Personal Information",["IRP"],"Partial","Add clause requiring written consent before data disclosure.",1],["APPs","Security of Personal Information",["CMG","SDM"],"Full","Maintain compliance through periodic privacy-impact assessments.",1],["SOCI Act","Incident response and reporting",["CU","PP"],"Full","There needs to be a specific timeframe such as 24 hours so that it won’t lead to a zero-day exploit.",1],["SOCI Act","Access control",["PP"],"Full","There needs to be periodic checks of this policy to ensure that Data are safe.",1],["SOCI Act","Critical Asset Register and information requests",["EUP"],"Partial","Define the scope and ownership of a SOCI Critical Asset Register, data model, update cadence, and assurance checks.",1],["APPs","APP 4 – Dealing with unsolicited personal information",["IN"],"Partial","Under the section 3 we can add more information and Justification what to add how to deal with the irrelevant data (PII)",1],["APPs","APP 7 – Direct marketing",["CU"],"Full","It can be added that very strict action will be taken for those misusing the university IT ecosystem",1],["APPs","APP 10 – Quality of personal information",["CU"],"Full","Data verification should be from performed time to time to make sure that data is rectified and not redundant.",1],["APPs","APP 1 – Open and transparent management of personal information",["PRV"],"Full","",1],["APPs","APP 5 – Notification of the collection of personal information",["IMP"],"Partial","Add sub-clause under “Data Collection and Handling” defining when and how individuals must be informed at the point of collection.",1],["APPs","APP 11 – Security of personal information",["ICP"],"Full","",1],["APPs","APP 13 – Correction of personal information",["PRV"],"Full","",1],["SOCI Act","SOCI Act 2018 – Critical Infrastructure Risk Management Program…",["IMP"],"Partial","Add subsection under “Information Risk Management” aligning with SOCI Section 30AH to ensure critical asset risk identification.",1],["NIST CSF","NIST CSF ID.AM-1 – Asset Management",["IMP"],"Full","",1],["NIST CSF","NIST CSF PR.DS-1 – Data-at-rest is protected",["ICP"],"Full","",1],["NIST CSF","NIST CSF PR.IP-4 – Backups are conducted, maintained, and tested",["IMP"],"Partial","Add clause “Backups shall be periodically validated through restoration tests.”",1],["Essential Eight","Essential Eight – Regular Backups",["IMP"],"Partial","Include in “Records and Backup Management” section the interval and testing process for backup validation.",1]],"gaps":[["Govern","GV.OC-03","VMP","The Risk Acceptance section does not mention any documentation or approval being required for risks that cannot be…","Documentation and formal approval of accepted risks should be explicitly included to address this gap, in line with…"],["Govern","GV.OC-06","EUP","The document aligns with NIST CSF 2.0 but doesn’t clearly link the organization’s mission and objectives to its…","The document aligns with NIST CSF 2.0 but doesn’t clearly link the organization’s mission and objectives to its…"],["Govern","GV.OC-07","EUP","Stakeholder groups are mentioned (staff, contractors, students), but there’s no clear stakeholder map or documented…","Establish a stakeholder register (internal and external) listing cybersecurity expectation and owners, and review it…"],["Govern","GV.OC-07","EUS","Stakeholder groups are mentioned (staff, contractors, students), but there’s no clear stakeholder map or documented…","Establish a stakeholder register (internal and external) listing cybersecurity expectation and owners, and review it…"],["Govern","GV.OC-08","EMP","The updated documents cite the SOCI Act, APPs, and the Spam Act, outlining relevant compliance responsibilities.","Maintain one centralized compliance matrix that maps each requirement to its corresponding controls, responsible…"],["Govern","GV.OC-08","EMG","The updated documents cite the SOCI Act, APPs, and the Spam Act, outlining relevant compliance responsibilities.","Maintain one centralized compliance matrix that maps each requirement to its corresponding controls, responsible…"],["Govern","GV.RM-01","IRP","Risk recording exists but not formalized under a unified University-wide risk register","Develop a central Risk Register Template and include a quarterly review cadence"],["Govern","GV.PO-02","CU","There is no mention of review cycle as documents needs to be reviewed and updated from time to time","Addition of a Timeframe that will define when the documents need to be reviewed"],["Govern","GV.PO-02","IN","There are no mention of review cycle needs to be added","Needs an addition of a Review cycle"],["Govern","GV.PO-02","PS","Passwords requirements have to be changed and reviewed from time to time. Every 6 months will be a good practice","Addition of Reviewing this standard every 6 months"],["Govern","GV.PO-04","EMP","Review dates exist, but some documents lack fixed review cycles or triggers for unscheduled updates.","Introduce a minimum biennial review cycle and triggers for major incidents or regulatory changes."],["Govern","GV.OV-01","SDM","Roles assigned but KPI metrics and escalation frequency not defined","Add quarterly governance KPI reviews (MTTR, SLA, incident rate)"],["Govern","GV.SC-02","CU","Roles of the stakeholders such as Staff, Students are mentioned but there is no accountability","Accountability part has to be reviewed and rephrased"],["Govern","GV.SC-03","SDM","Supplier oversight mentioned but no due-diligence checklist or review cadence","Introduce Supplier Risk Checklist with annual compliance review"],["Govern","GV.SC-11","EUP","there’s no checklist or reassessment schedule","Implement a supplier security checklist and require annual reassessments with evidence"],["Identify","ID.AM-01","IN","In ICT Infrastructure Policy Life cycle is mentioned but there is no mention of any hardware inventory control","Hardware management needs to be added"],["Identify","ID.AM-02","IN","Software inventory management is not mentioned","Essential component to be added"],["Identify","ID.AM-09","EUP","Custodianship is mentioned, but there’s no formal CMDB process described.","Document CMDB ownership, define required fields (owner, custodian, location, status), and set a monthly reconciliation…"],["Identify","ID.RA-01","CMG","Risk categories used but method not defined","Reference University Risk Matrix and include likelihood/impact model"],["Identify","ID.RA-11","EUP","Escalation pathways exist, but there’s no centralized risk register with status tracking.","Create a central cyber risk register and review it quarterly through governance"],["Identify","ID.AM-01","MOE","Lists of standard apps exist but there’s no authoritative inventory or license tracking process","Establish software asset management with quarterly reconciliation against an approved catalog"],["Protect","PR.AA-01","PP","Access control rules are not defined and there is heavy reliance on password","The IAM principle has to be added."],["Protect","PR.AA-07","MOE","Local admin is disabled and LAPS is used, but there’s no overarching IAM policy.","Develop and publish an IAM standard covering provisioning, RBAC, JIT, and periodic reviews."],["Protect","PR.AT-02","EUP","Least privilege is implied, but access reviews and SoD details are missing",""],["Protect","PR.DS-02","IN","There is no mention of encryption of data","Encryption must be added in the policy"],["Protect","PR.DS-02","SDM","Backups described but no testing cadence","Add monthly restore verification schedule"],["Protect","PR.DS-11","EUP","j Backup lifecycles are covered but test cadences aren’t defined.","Set monthly restore tests and quarterly DR tests for endpoint backups."],["Protect","PR.PS-04","PP","The logs are captured but no owner of the logs is defined","Logs of owner must be defined for log retention."],["Protect","PR.PS-05","MOE","Standard apps are listed, but no application control policy exists","Implement application allow-listing in line with ASD Essential Eight."],["Detect","DE.CM-01","SDM","Monitoring implied but scope not stated","Define monitoring coverage (systems, logs, alerts)"],["Detect","DE.AE-01","EMP","Spamming and phishing is addressed, but broader event taxonomy is missing.","Develop an event taxonomy and severity model aligned with SIEM playbooks which prevents from DDOS"],["Respond","RS.CO-02","EMP","Monitoring and usage are covered, but a comms plan is not.","Create an incident communications plan with internal and external templates."],["Respond","RS.CO-02","IRR","Information Security Incident Management Procedure","Add Incident Communication Template for internal/external use"],["Respond","RS.MI-01","MOE","Defender isolation is implied, but no formal procedures exist.","Develop isolation SOPs, define roles and escalation authority."],["Respond","RS.MI-01","IRR","CAB integration established","Maintain linkage between incident and change workflows"],["Recover","RC.RP-01","IRR","Information Security Incident Management Procedure","Link to DR/BCP testing schedule in related docs"],["Recover","RC.CO-03","EMP","Governance exists, but roles aren’t set.","Define recovery comms cadence, channels, and approval flows in IR/DR plans"],["Govern","GV.PO-02","IMP","While the review cycle is defined, communication and enforcement responsibilities for updated policies are not fully…","Add a defined communication plan for policy dissemination and enforcement post-review."],["Identify","ID.AM-07","IMP","The Information Management Policy references asset registers but lacks explicit requirements for maintaining metadata.","Include “metadata documentation” clause for classified data types to ensure traceability."],["Protect","PR.DS-11","IMP","Backup testing frequency is undefined.","Add periodic backup testing under “Records and Backup Management.”"],["Protect","PR.IP-04","IMP","Only mentions secure backups, not verification through testing.","Include restoration validation and documentation requirements."],["Detect","DE.CM-03","IMP","The policy does not define monitoring of document or data access logs.","Add log monitoring for data access or edits in ISMS document repositories."],["Respond","RS.MA-03","IMP","Incident management escalation is not clearly linked to classification severity.","Add mapping between data classification level and incident escalation criteria."],["Recover","RC.RP-03","IMP","Recovery validation not mentioned in current procedures.","Add explicit reference to “integrity verification” before recovery initiation."]],"tot":{"csf":108,"csfg":44,"cm":51}};
+  const REG=SUITE.reg, RK={}; REG.forEach(r=>RK[r.k]=r);
+  const totW=REG.reduce((a,r)=>a+r.w,0), totMust=REG.reduce((a,r)=>a+r.must,0), totShould=REG.reduce((a,r)=>a+r.should,0);
+  const cmFull=SUITE.cm.filter(c=>c[3]==='Full').length, cmPart=SUITE.cm.filter(c=>c[3]==='Partial').length, cmNone=SUITE.cm.filter(c=>c[3]==='None').length;
+  document.getElementById('sWords').textContent=`about ${Math.round(totW/100)/10}k words`;
+  document.getElementById('sCsf').textContent=`${SUITE.tot.csfg}/${SUITE.tot.csf}`;
+  document.getElementById('sCm').textContent=`${cmFull}/${SUITE.cm.length}`;
+  document.getElementById('sCmS').textContent=`${cmPart} partial · ${cmNone} none`;
+  document.getElementById('sMust').textContent=totMust;
+  document.getElementById('sShould').textContent=`vs ${totShould} "should"`;
+
+  const COLS=[['n','Document'],['t','Type'],['dom','Domain',1],['w','Words',1],['must','Must / should'],['cg','CSF gaps'],['f','Compliance']];
+  let sortK='mine',sortD=-1;
+  function regRender(){
+    const rows=REG.slice().sort((a,b)=>{
+      const va=sortK==='mine'?(a.mine?1:0):sortK==='cg'?(a.cc?a.cg/a.cc:-1):sortK==='f'?(a.f+a.p+a.no?a.f/(a.f+a.p+a.no):-1):a[sortK];
+      const vb=sortK==='mine'?(b.mine?1:0):sortK==='cg'?(b.cc?b.cg/b.cc:-1):sortK==='f'?(b.f+b.p+b.no?b.f/(b.f+b.p+b.no):-1):b[sortK];
+      return (va>vb?1:va<vb?-1:a.n.localeCompare(b.n))*sortD;
+    });
+    document.getElementById('regHead').innerHTML=COLS.map(c=>`<th class="sortable${c[2]?' hide-s':''}" data-k="${c[0]}" aria-sort="${sortK===c[0]?(sortD>0?'ascending':'descending'):'none'}">${c[1]} <span class="arr">${sortK===c[0]?(sortD>0?'▲':'▼'):''}</span></th>`).join('');
+    document.getElementById('regRows').innerHTML=rows.map(r=>{
+      const tot=r.f+r.p+r.no;
+      const csf=r.cc?`<div class="mini" title="${r.cg} gap(s) of ${r.cc}"><span style="width:${r.cg/r.cc*100}%;background:var(--accent)"></span><span style="width:${(r.cc-r.cg)/r.cc*100}%;background:var(--ok)"></span></div><div class="minilbl">${r.cg} of ${r.cc}</div>`:'<span class="minilbl">not assessed</span>';
+      const cm=tot?`<div class="mini" title="${r.f} full, ${r.p} partial, ${r.no} none"><span style="width:${r.f/tot*100}%;background:var(--ok)"></span><span style="width:${r.p/tot*100}%;background:var(--warn)"></span><span style="width:${r.no/tot*100}%;background:var(--accent)"></span></div><div class="minilbl">${r.f} F · ${r.p} P · ${r.no} N</div>`:'<span class="minilbl">not mapped</span>';
+      return `<tr class="${r.mine?'mine':''}"><td>${esc(r.n)}${r.num?` <span class="minilbl mono">${r.num}</span>`:''}${r.mine?'<span class="mtag">MINE</span>':''}</td><td>${r.t}</td><td class="hide-s">${r.dom}</td><td class="hide-s mono">${r.w.toLocaleString()}</td><td class="mono">${r.must} / ${r.should}</td><td>${csf}</td><td>${cm}</td></tr>`;
+    }).join('');
+  }
+  document.getElementById('regHead').onclick=e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=(k==='n'||k==='t'||k==='dom')?1:-1}regRender()};
+  regRender();
+
+  const FNS=['Govern','Identify','Protect','Detect','Respond','Recover'];
+  document.getElementById('fnBars').innerHTML=FNS.map(f=>{const [c,g]=SUITE.fn[f];const pct=Math.round(g/c*100);return `<div class="fnrow"><span>${f}</span><div class="track"><div class="fill" style="width:${pct}%;background:${pct>=50?'var(--accent)':pct>=30?'var(--next)':'var(--ok)'}"></div></div><span class="mono minilbl">${g}/${c} · ${pct}%</span></div>`}).join('');
+
+  let gapF='All';
+  const gc=document.getElementById('gapChips');
+  gc.innerHTML=['All',...FNS].map(f=>{const n=f==='All'?SUITE.gaps.length:SUITE.gaps.filter(g=>g[0]===f).length;return n?`<button class="chip" data-f="${f}" aria-pressed="${f==='All'}">${f} · ${n}</button>`:''}).join('');
+  gc.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;gapF=b.dataset.f;gc.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));gapRender()};
+  function gapRender(){
+    document.getElementById('gapList').innerHTML=SUITE.gaps.filter(g=>gapF==='All'||g[0]===gapF).map(g=>{const r=RK[g[2]];return `<div class="gi${r.mine?' mine':''}"><div class="top"><span class="id">${esc(g[1])}</span><span class="fwb">${g[0]}</span><span style="font-weight:600">${esc(r.n)}</span>${r.mine?'<span class="mtag">MINE</span>':''}</div><div>${esc(g[3])}</div>${g[4]&&!/^n\/?a$/i.test(g[4])?`<div class="fix"><b>Fix:</b> ${esc(g[4])}</div>`:''}</div>`}).join('');
+  }
+  gapRender();
+
+  let fwF='All',alF='All';
+  const FW=['All','Essential Eight','APPs','SOCI Act','NIST CSF'];
+  const fc=document.getElementById('fwChips'),alc=document.getElementById('alChips');
+  fc.innerHTML=FW.map(f=>`<button class="chip" data-f="${f}" aria-pressed="${f==='All'}">${f} · ${f==='All'?SUITE.cm.length:SUITE.cm.filter(c=>c[0]===f).length}</button>`).join('');
+  alc.innerHTML=['All','Full','Partial','None'].map(a=>`<button class="chip" data-a="${a}" aria-pressed="${a==='All'}">${a==='All'?'Any alignment':a}</button>`).join('');
+  fc.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;fwF=b.dataset.f;fc.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));cmRender()};
+  alc.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;alF=b.dataset.a;alc.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));cmRender()};
+  function cmRender(){
+    const list=SUITE.cm.filter(c=>(fwF==='All'||c[0]===fwF)&&(alF==='All'||c[3]===alF));
+    const cls={Full:'p-done',Partial:'p-part',None:'p-no'};
+    document.getElementById('cmList').innerHTML=list.map(c=>{const mine=c[2].some(k=>RK[k]&&RK[k].mine);return `<div class="ci${mine?' mine':''}"><div class="top"><span class="fwb">${esc(c[0])}</span><span style="font-weight:600">${esc(c[1])}</span><span class="pill ${cls[c[3]]||'p-none'}">${esc(c[3].toUpperCase())}</span></div><div class="minilbl">${c[2].map(k=>esc(RK[k]?RK[k].n:k)).join(' · ')}${c[5]>1?` · ${c[5]} sub-controls`:''}</div>${c[4]?`<div class="fix"><b>Action:</b> ${esc(c[4])}</div>`:''}</div>`}).join('')||'<div class="minilbl">No rows match.</div>';
+  }
+  cmRender();
 
   // ---------- quiz ----------
   const Q=[

@@ -21,6 +21,7 @@
   <a href="#the-password-overhaul">Password overhaul</a> ·
   <a href="#ai-governance-from-zero">AI governance</a> ·
   <a href="#scorecards">Scorecards</a> ·
+  <a href="#client-review">Client review</a> ·
   <a href="#whats-next">Roadmap</a> ·
   <a href="#play-auditor">Play auditor</a>
 </p>
@@ -32,6 +33,12 @@
 The brief was a simulated enterprise engagement. A university's ISMS had 21 governance documents, some untouched since 2010. Our team had to audit them, find the gaps, and rewrite them against current frameworks. Think internal GRC team, not pen-test.
 
 **I owned four documents end to end**, plus an original NIST SP 800-63B gap analysis. I also wrote the rows for those documents in the team's NIST CSF 2.0 gap analysis and Australian compliance mapping.
+
+| Whole suite (team) | |
+|---|---|
+| Documents reviewed | **21** (about 25,800 words) |
+| NIST CSF 2.0 assessments | **108** across 19 documents, **44 gaps** |
+| Australian compliance rows | **51** (Essential Eight, APPs, SOCI): 16 Full, 30 Partial, 5 None |
 
 <p align="center"><img src="assets/suite-map.svg" alt="Map of the 21-document ISMS suite across six domains, with my four documents highlighted" width="100%"></p>
 
@@ -83,11 +90,42 @@ The same revision added endpoint protection before network access, OneDrive-only
 
 ### NIST CSF 2.0 and Australian frameworks: [CSF findings](gap-analysis/nist_csf_2_findings.md) · [compliance map](compliance-mapping/mapping_approach.md)
 
-<p align="center"><img src="assets/framework-coverage.svg" alt="NIST CSF 2.0: 17 checks, 9 gaps. Australian compliance map: 11 rows, 8 full, 3 partial" width="100%"></p>
+<p align="center"><img src="assets/framework-coverage.svg" alt="NIST CSF 2.0: 18 checks, 9 gaps. Australian compliance map: 11 rows, 8 full, 3 partial" width="100%"></p>
+
+## Client review
+
+In November 2025 the client's ITS reviewer reviewed my Password Policy.
+
+**What landed:**
+- the emphasis on cyber-hygiene awareness
+- stronger instructions on temporary passwords
+- clearer password-manager references
+
+**What they asked for next:**
+- full NIST SP 800-63B alignment:
+  - no periodic expiry
+  - passphrases over composition rules
+  - mandatory breached-password screening
+  - MFA as the policy-level default
+  - resets tied to an identity-proofing standard
+- all configuration parameters moved into the Standard
+- an editorial pass: consistent terminology, grammar, de-duplicated links, and authoritative references for prescriptive statements
+
+That matches the direction of my 800-63B gap analysis, which became the plan for the next version. Every point is now a numbered roadmap item.
+
+| Client asked for | Roadmap |
+|---|---|
+| Remove periodic expiry | #1, #7 |
+| Mandatory breached-password screening | #2 |
+| Passphrases and length over composition | #4 |
+| MFA as the policy-level default | #5 |
+| Resets tied to identity proofing (SP 800-63A) | #6 |
+| Configuration parameters in the Standard, principles in the Policy | #8 |
+| Terminology, grammar, links, authoritative references | #12 |
 
 ## What's next
 
-Not every gap could be closed in one term. Instead of quietly dropping the rest, I turned them into a prioritised [**v-next roadmap**](roadmap/next_version.md) of 18 items. The top five:
+Not every gap could be closed in one term. Instead of quietly dropping the rest, I turned them, plus every point from the client review, into a prioritised [**v-next roadmap**](roadmap/next_version.md) of 22 items. The top five:
 
 1. **Remove scheduled password rotation** (still 90 / 365 days in v3). SP 800-63B says it weakens passwords.
 2. **Add breached-password screening.** This is the control that replaces rotation.
@@ -100,6 +138,7 @@ Not every gap could be closed in one term. Instead of quietly dropping the rest,
 The [**live dashboard**](https://dev0558.github.io/isms-framework-ict302/) lets you:
 
 - search all 57 changes
+- explore the whole 21-document suite: register, 44 CSF gaps and 51 compliance rows
 - flip between account types
 - tick off roadmap items and watch the maturity meter climb
 - play an eight-question "compliant or not?" quiz
@@ -144,14 +183,14 @@ isms-framework-ict302/
 │   └── infrastructure_policy_changes.md     10 changes, v1 → v2
 ├── gap-analysis/
 │   ├── nist_800_63b_password_gap_analysis.md
-│   └── nist_csf_2_findings.md
+│   └── nist_csf_2_findings.md             18 checks on my documents
 ├── compliance-mapping/
 │   └── mapping_approach.md                  E8 · SOCI · APPs + traceability
 ├── methodology/
 │   ├── framework_overview.md
 │   └── review_methodology.md
 └── roadmap/
-    └── next_version.md                      18 open items, prioritised
+    └── next_version.md                      22 open items, incl. client review
 ```
 
 ## Skills on show

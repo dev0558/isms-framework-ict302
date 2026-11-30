@@ -34,7 +34,7 @@ For each document, I reviewed every clause against the target frameworks, wrote 
 The primary governance framework. I mapped changes across Annex A domains: organizational controls (A.5), people controls (A.6), physical controls (A.7), and technological controls (A.8). Key controls addressed include A.5.17 (Authentication Information), A.8.5 (Secure Authentication), A.8.20 (Network Security), A.5.10 (Acceptable Use), and A.5.29 (ICT Continuity).
 
 ### NIST Cybersecurity Framework 2.0
-My 17 CSF 2.0 checks cover all six functions (Govern, Identify, Protect, Detect, Respond and Recover). Most of the 9 gaps are in Govern and Identify. See [the findings](../gap-analysis/nist_csf_2_findings.md).
+My 18 CSF 2.0 checks cover all six functions (Govern, Identify, Protect, Detect, Respond and Recover). Most of the 9 gaps are in Govern and Identify. See [the findings](../gap-analysis/nist_csf_2_findings.md).
 
 ### NIST SP 800-63B Digital Identity Guidelines
 The primary framework for the password work. My section-level gap analysis found 7 gaps in 8 controls. v3 implemented 2 (MFA everywhere, change on compromise) and partly implemented 3 (length, max length, lockout). The other 2 (no rotation, breach screening) are on the roadmap.
